@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TJL (Teaching Japanese Language) 授業設計支援システム</title>
+<style>
+  :root {
+    --primary-color: #c53030;
+    --primary-hover: #9b2c2c;
+    --bg-color: #fffaf0;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-color: #2d3748;
+    --text-muted: #718096;
+    --accent-color: #dd6b20;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 20px 10px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+  }
+
+  p.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* モード切り替えバー */
+  .mode-switch-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7edeb;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .mode-tab {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .mode-tab.active {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  .storage-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    border: 1px solid #cbd5e0;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-sm:hover {
+    background: #e2e8f0;
+  }
+
+  /* カード型セクション */
+  section.card {
+    background: var(--card-bg);
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border: 1px solid var(--border-color);
+  }
+
+  section.card h2 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid #fff5f5;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .badge-advanced {
+    font-size: 0.75rem;
+    background: #fffaf0;
+    color: var(--accent-color);
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid #feebc8;
+  }
+
+  /* フォーム要素 */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group:last-child {
+    margin-bottom: 0;
+  }
+
+  label.form-label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .label-hint {
+    font-weight: normal;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.15);
+  }
+
+  /* グリッドレイアウト */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .grid-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+
+  /* チェックボックス & ラジオボタン装飾 */
+  .checkbox-label, .radio-label {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .checkbox-label:hover, .radio-label:hover {
+    background: #edf2f7;
+  }
+
+  .checkbox-label input, .radio-label input {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+  }
+
+  /* 詳細モード要素の制御 */
+  .advanced-only {
+    display: none;
+  }
+
+  body.advanced-mode .advanced-only {
+    display: block;
+  }
+
+  /* アクションエリア */
+  .action-area {
+    text-align: center;
+    margin: 24px 0;
+  }
+
+  .btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: #4a5568;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+  .btn-secondary:hover {
+    background: #2d3748;
+  }
+
+  .output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  #output {
+    min-height: 250px;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.85rem;
+    background: #1a202c;
+    color: #f7fafc;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .quick-select-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  /* スマホ対応レスポンシブデザイン */
+  @media (max-width: 640px) {
+    body {
+      padding: 10px 6px;
+    }
+
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-checkboxes {
+      grid-template-columns: 1fr;
+    }
+
+    .mode-switch-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .mode-tabs {
+      width: 100%;
+    }
+
+    .mode-tab {
+      flex: 1;
+      text-align: center;
+    }
+
+    .storage-btns {
+      justify-content: space-between;
+    }
+
+    .btn-primary {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>TJL (Teaching Japanese Language) 授業設計支援システム</h1>
+    <p class="subtitle">簡単な入力で日本語教育の指導案・授業プロンプトを高品質に自動生成</p>
+  </header>
+
+  <!-- モード切り替え & データ制御 -->
+  <div class="mode-switch-container">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="btn-simple" onclick="setMode('simple')">かんたんモード</button>
+      <button type="button" class="mode-tab" id="btn-advanced" onclick="setMode('advanced')">詳細モード</button>
+    </div>
+    <div class="storage-btns">
+      <button type="button" class="btn-sm" onclick="saveToLocalStorage(true)">設定を保存</button>
+      <button type="button" class="btn-sm" onclick="loadFromLocalStorage()">前回の設定を復元</button>
+      <button type="button" class="btn-sm" onclick="resetForm()">リセット</button>
+    </div>
+  </div>
+
+  <form id="designerForm">
+    <!-- 1. 基本情報 -->
+    <section class="card">
+      <h2>基本情報</h2>
+      
+      <div class="form-group">
+        <label class="form-label">日本語レベル<span class="label-hint">（複数選択可）</span></label>
+        <div class="grid-checkboxes">
+          <label class="checkbox-label"><input type="checkbox" name="level" value="レベル相応（AIにおまかせ）" id="lvl-default" checked> レベル相応（AIにおまかせ）</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="入門（JLPT N5程度）"> 入門（JLPT N5程度）</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="初級（JLPT N4程度）"> 初級（JLPT N4程度）</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="中級（JLPT N3～N2程度）"> 中級（JLPT N3～N2程度）</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="上級（JLPT N1程度）"> 上級（JLPT N1程度）</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="CEFR A1"> CEFR A1</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="CEFR A2"> CEFR A2</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="CEFR B1"> CEFR B1</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="CEFR B2以上"> CEFR B2以上</label>
+          <label class="checkbox-label"><input type="checkbox" name="level" value="学習者の学習歴・バックグラウンドに差がある"> 学習者の差が大きい</label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">文法・言語材料</label>
+          <select id="grammarSelect" onchange="toggleCustomGrammar()">
+            <option value="指定しない">指定しない</option>
+            <option value="〜は〜です / 〜ます">〜は〜です / 〜ます（初級導入）</option>
+            <option value="こそあど言葉（これ・それ・あれ等）">こそあど言葉</option>
+            <option value="動詞のて形（〜て、〜てから、〜てもいいです）">動詞の「て形」関連</option>
+            <option value="た形・ない形・辞書形">た形・ない形・辞書形（普通体）</option>
+            <option value="〜たことがあります / 経験">〜たことがあります（経験）</option>
+            <option value="〜たり〜たりします">〜たり〜たりします</option>
+            <option value="〜なければなりません / なくてもいいです">〜なければなりません（義務・許可）</option>
+            <option value="可能表現（〜ことができます / 読めます）">可能表現</option>
+            <option value="授受表現（あげる・くれる・もらう）">授受表現</option>
+            <option value="条件表現（〜たら、〜ば、〜なら）">条件表現</option>
+            <option value="意向形・〜つもりです・〜ようと思います">意向形・意志表現</option>
+            <option value="受身（〜られる）・使役（〜させる）">受身・使役</option>
+            <option value="敬語（尊敬語・謙譲語・丁寧語）">敬語表現</option>
+            <option value="〜ておく / 〜てしまう / 〜てある">補助動詞（ておく・てしまう等）</option>
+            <option value="N1・N2の高度な表現・文型">N1・N2の高度な表現・文型</option>
+            <option value="その他">その他（自由入力）</option>
+          </select>
+          <input type="text" id="grammarCustom" placeholder="具体的な文法項目・表現を入力（例：〜おかげで、〜にほかならない）" style="display:none; margin-top:6px;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">トピック・テーマ</label>
+          <input type="text" id="topic" placeholder="例：日本での生活習慣、アルバイトの面接、ニュースの意見交換、趣味について">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">授業時間</label>
+          <select id="lessonTime">
+            <option value="45分">45分（1コマ）</option>
+            <option value="50分" selected>50分（標準）</option>
+            <option value="90分">90分（大学・集中講義等）</option>
+            <option value="60分">60分</option>
+          </select>
+        </div>
+        <div class="form-group advanced-only">
+          <label class="form-label">授業スタイル</label>
+          <select id="style">
+            <option value="直接法（日本語のみ）" selected>直接法（日本語のみ）</option>
+            <option value="媒介語活用型（学習者の母語併用）">媒介語活用型（学習者の母語併用）</option>
+            <option value="タスク中心（TTT / プレタスク重視）">タスク中心</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">使用教材・参考テキスト / 読解・聴解スクリプト<span class="label-hint">（任意）</span></label>
+        <textarea id="text" rows="4" placeholder="教科書の該当ページや、授業で扱う会話文・文章があれば貼り付けてください"></textarea>
+      </div>
+    </section>
+
+    <!-- 2. 授業のゴール（最重要・指定形式） -->
+    <section class="card">
+      <h2>授業のゴール <span style="font-size:0.8rem; color:#e53e3e; font-weight:normal;">※最重要</span></h2>
+      <div class="form-group">
+        <label class="form-label">今回の授業のゴールを「言語材料」＋「言語の機能」で設定してください</label>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">形式：「<strong style="color:var(--primary-color);">[言語材料]</strong> を使って、<strong style="color:var(--primary-color);">[場面・状況に応じた働き]</strong> できるようにする」</p>
+        
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="form-label" style="font-size:0.85rem;">① 言語材料（〜を使って）</label>
+            <select id="goalMaterialSelect" onchange="toggleCustomGoalMaterial()" style="margin-bottom:6px;">
+              <option value="">-- 選択または下部に直接入力 --</option>
+              <option value="「〜ていただけませんか」などの依頼表現">「〜ていただけませんか」などの依頼表現</option>
+              <option value="「〜たほうがいいです」などの助言表現">「〜たほうがいいです」などの助言表現</option>
+              <option value="「〜たらいいですか」などの相談表現">「〜たらいいですか」などの相談表現</option>
+              <option value="「〜し、〜し」を用いた理由の列挙">「〜し、〜し」を用いた理由の列挙</option>
+              <option value="「〜つもりです」「〜予定です」を用いた計画・意志">「〜つもりです」「〜予定です」</option>
+              <option value="敬語（尊敬語・謙譲語）">敬語（尊敬語・謙譲語）</option>
+              <option value="自由入力">その他（自由入力欄を使用）</option>
+            </select>
+            <input type="text" id="goalMaterialCustom" placeholder="例：敬語を用いて / 〜ていただけませんかを使って">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:0.85rem;">② 言語の機能・場面（…できるようにする）</label>
+            <select id="goalFunctionSelect" onchange="toggleCustomGoalFunction()" style="margin-bottom:6px;">
+              <option value="">-- 選択または下部に直接入力 --</option>
+              <option value="上司や取引先に丁寧にお願いや相談をする">上司や取引先に丁寧にお願いや相談をする</option>
+              <option value="同僚と休日の過ごし方について話す">同僚と休日の過ごし方について話す</option>
+              <option value="体調不良のときに医者や上司に状況を説明する">体調不良のときに状況を説明する</option>
+              <option value="日本の習慣や文化について自分の意見を述べる">日本の習慣について意見を述べる</option>
+              <option value="アルバイト先でトラブルが起きたときに対応・報告する">アルバイト先でのトラブル対応・報告</option>
+              <option value="自由入力">その他（自由入力欄を使用）</option>
+            </select>
+            <input type="text" id="goalFunctionCustom" placeholder="例：上司にお願いをする / 休日について話す">
+          </div>
+        </div>
+
+        <label class="form-label" style="font-size:0.85rem;">ゴール総合テキスト（自動生成および自由修正可）</label>
+        <textarea id="goal" rows="2" placeholder="例：敬語や「〜ていただけませんか」を使って、上司に業務の相談やお願いができるようにする。"></textarea>
+      </div>
+    </section>
+
+    <!-- 3. 詳細設定：授業の段階・条件（詳細モードのみ） -->
+    <section class="card advanced-only">
+      <h2>授業の段階・配置 <span class="badge-advanced">詳細設定</span></h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">今回の授業の段階<span class="label-hint">（複数選択可）</span></label>
+          <div class="grid-checkboxes">
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="導入（導入・意味提示・口頭練習）"> 導入</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="文型練習（ドリル・パターンプラクティス）"> 文型練習</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="応用練習（ペアワーク・聞き取り）"> 応用練習</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="産出活動（ロールプレイ・タスク）"> 産出活動（タスク）</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="読解・聴解・本文理解"> 読解・聴解</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="まとめ・振り返り"> まとめ・振り返り</label>
+            <label class="checkbox-label"><input type="checkbox" name="stage" value="AIに判断してもらう" checked> AIに判断してもらう</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">活動の位置づけ</label>
+          <select id="position">
+            <option value="メイン活動（授業の中心・産出タスク）">メイン活動（授業の中心）</option>
+            <option value="導入・新出項目習得">導入・新出項目習得</option>
+            <option value="定着・練習活動">定着・練習活動</option>
+            <option value="振り返り・まとめ活動">振り返り・まとめ活動</option>
+            <option value="AIに任せる" selected>AIに任せる</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 詳細設定：学習者の特徴（詳細モードのみ） -->
+    <section class="card advanced-only">
+      <h2>学習者の特徴 <span class="badge-advanced">詳細設定</span></h2>
+      <div class="form-group">
+        <label class="form-label">学習者の属性・傾向<span class="label-hint">（複数選択可）</span></label>
+        <div class="grid-checkboxes">
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="ビジネス日本語学習者（社会人）"> ビジネス日本語学習者</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="留学生・大学・専門学校生"> 留学生・専門学校生</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="地域日本語教室の生活者"> 地域生活者（住民）</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="漢字圏の学習者が多い"> 漢字圏出身が多い</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="非漢字圏の学習者が多い"> 非漢字圏出身が多い</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="発言が控えめ・シャイ"> 発言が控えめ</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="活発にコミュニケーションする"> 活発に発話する</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="日本語力の差（バックグラウンドの差）が大きい"> 力の差が大きい</label>
+          <label class="checkbox-label"><input type="checkbox" name="classFeature" value="特になし" checked> 特になし</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">学習者についてAIに伝えておきたい配慮事項<span class="label-hint">（任意）</span></label>
+        <input type="text" id="classNote" placeholder="例：母語が多様な多国籍クラスのため、イラストやジェスチャーによる視覚支援を重視したい">
+      </div>
+    </section>
+
+    <!-- 5. 詳細設定：活動設計（詳細モードのみ） -->
+    <section class="card advanced-only">
+      <h2>活動設計・教授法アプローチ <span class="badge-advanced">詳細設定</span></h2>
+      
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">メイン活動の時間</label>
+          <select id="actTime">
+            <option value="AIに最適化してもらう" selected>AIに最適化してもらう</option>
+            <option value="10分程度（ミニ活動・小手調べ）">10分程度</option>
+            <option value="20分程度">20分程度</option>
+            <option value="30分以上（ロールプレイ・タスク中心）">30分以上</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">活動規模<span class="label-hint">（複数選択可）</span></label>
+          <div class="grid-checkboxes">
+            <label class="checkbox-label"><input type="checkbox" name="scale" value="個人ワーク"> 個人</label>
+            <label class="checkbox-label"><input type="checkbox" name="scale" value="ペアワーク" checked> ペア</label>
+            <label class="checkbox-label"><input type="checkbox" name="scale" value="グループワーク（3〜4人）"> グループ</label>
+            <label class="checkbox-label"><input type="checkbox" name="scale" value="クラス全体・全体練習"> 全体</label>
+            <label class="checkbox-label"><input type="checkbox" name="scale" value="AIに最適な形態を選ばせる" checked> AIに委ねる</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">活動の目的<span class="label-hint">（複数選択可）</span></label>
+        <div class="grid-checkboxes">
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="流暢さの向上（意味重視・コミュニケーション）" checked> 流暢さ</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="正確さの向上（文法・音声・発音）"> 正確さ</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="場面に応じた適切な言葉遣い（社会言語能力）"> 適切な言葉遣い</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="既習項目の定着・統合"> 項目の定着</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="自分の考えや体験を伝える"> 体験を伝える</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="他者と協働して問題解決"> 問題解決</label>
+          <label class="checkbox-label"><input type="checkbox" name="purpose" value="日本社会・文化への理解深化"> 文化理解</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">活動の性格・タイプ<span class="label-hint">（複数選択可）</span></label>
+        <div class="grid-checkboxes">
+          <label class="checkbox-label"><input type="checkbox" name="nature" value="楽しくインタラクティブ（ゲーム・クイズ・ペア活動）" checked> 楽しくインタラクティブ</label>
+          <label class="checkbox-label"><input type="checkbox" name="nature" value="実際の生活・職場を想定したロールプレイ"> 生活・職場シミュレーション</label>
+          <label class="checkbox-label"><input type="checkbox" name="nature" value="情報をやり取りするインフォメーション・ギャップ"> インフォメーション・ギャップ</label>
+          <label class="checkbox-label"><input type="checkbox" name="nature" value="アンケートやインタビュー活動"> インタビュー活動</label>
+          <label class="checkbox-label"><input type="checkbox" name="nature" value="意見交換・ディスカッション"> 意見交換・ディスカッション</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">日本語教育の教授法・アプローチ<span class="label-hint">（複数選択可）</span></label>
+        <div class="grid-checkboxes">
+          <label class="checkbox-label"><input type="checkbox" name="sla" value="聴覚口頭法（オーディオ・リンガル・メソッド）ベースのドリル"> ドリル（オーディオ・リンガル）</label>
+          <label class="checkbox-label"><input type="checkbox" name="sla" value="コミュニカティブ・アプローチ（CLT）" checked> コミュニカティブ・アプローチ (CLT)</label>
+          <label class="checkbox-label"><input type="checkbox" name="sla" value="タスク中心の言語指導（TBLT）" checked> タスク中心 (TBLT)</label>
+          <label class="checkbox-label"><input type="checkbox" name="sla" value="内容重視の指導（CBI / プロジェクト型）"> 内容重視・プロジェクト型</label>
+          <label class="checkbox-label"><input type="checkbox" name="sla" value="AIに適切な指導アプローチを選択させる" checked> AIに適切な方法を選ばせる</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 出力内容 -->
+    <section class="card">
+      <h2>出力内容</h2>
+      <div class="quick-select-bar">
+        <button type="button" class="btn-sm" onclick="selectAllOutput(true)">すべて選択</button>
+        <button type="button" class="btn-sm" onclick="selectAllOutput(false)">選択解除</button>
+        <button type="button" class="btn-sm" onclick="selectStandardOutput()">標準セット</button>
+      </div>
+      
+      <div class="grid-checkboxes">
+        <!-- 基本項目 -->
+        <label class="checkbox-label"><input type="checkbox" name="output" value="授業案（時間配分・教師と学習者の動き・教師の発話例）" checked> 授業案</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="学習者用ワークシート・配布資料案" checked> ワークシート案</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="評価基準（CAN-DOチェックリスト等）" checked> 評価基準</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="板書計画・キューカード案"> 板書・カード案</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="ロールプレイカード・タスクシート案"> ロールプレイカード</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="振り返り・まとめシート案"> 振り返りシート</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="語彙・表現の導入・意味説明の工夫"> 語彙・導入の工夫</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="誤用訂正（エラー・コーレクション）の留意点"> 誤用訂正の留意点</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="日本語教師向け指導メモ・留意点" checked> 教師向けメモ</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="学習者間のレベル差への対応策"> レベル差への対応策</label>
+        
+        <!-- 発展支援項目 -->
+        <label class="checkbox-label"><input type="checkbox" name="output" value="宿題・自習課題案"> 宿題・自習課題</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="早く終わった学習者向けの発展活動"> 発展活動</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="つまずいた学習者向けのサポート策"> サポート・補充活動</label>
+        <label class="checkbox-label"><input type="checkbox" name="output" value="次時へのつなぎ・展開案"> 次時へのつなぎ</label>
+      </div>
+    </section>
+
+    <!-- 7. AIへの自由指示 -->
+    <section class="card">
+      <h2>AIへの自由指示・補足事項</h2>
+      <div class="form-group">
+        <textarea id="freeInput" rows="3" placeholder="例：ICT（オンライン辞書やスライド）を活用する手順を加えてください。&#10;例：ペアワークのペアリングのコツや、教師が発話する際のやさしい日本語（プレイン日本語）の例を示してください。"></textarea>
+      </div>
+    </section>
+  </form>
+
+  <!-- 生成アクション -->
+  <div class="action-area">
+    <button type="button" class="btn-primary" onclick="generatePrompt()">授業設計プロンプトを生成する</button>
+  </div>
+
+  <!-- 出力エリア -->
+  <section class="card" id="outputSection" style="display:none;">
+    <div class="output-header">
+      <h2>生成されたプロンプト</h2>
+      <button type="button" class="btn-secondary" onclick="copyPrompt()">プロンプトをコピー</button>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">
+      ※以下のプロンプトをそのままコピーし、ChatGPT、Claude、Gemini等のAIに入力してください。
+    </p>
+    <textarea id="output" readonly></textarea>
+  </section>
+</div>
+
+<script>
+// モード切り替え ('simple' | 'advanced')
+let currentMode = 'simple';
+
+function setMode(mode) {
+  currentMode = mode;
+  const btnSimple = document.getElementById('btn-simple');
+  const btnAdvanced = document.getElementById('btn-advanced');
+  
+  if (mode === 'advanced') {
+    document.body.classList.add('advanced-mode');
+    btnAdvanced.classList.add('active');
+    btnSimple.classList.remove('active');
+  } else {
+    document.body.classList.remove('advanced-mode');
+    btnSimple.classList.add('active');
+    btnAdvanced.classList.remove('active');
+  }
+}
+
+// 文法「その他」の制御
+function toggleCustomGrammar() {
+  const select = document.getElementById('grammarSelect');
+  const customInput = document.getElementById('grammarCustom');
+  if (select.value === 'その他') {
+    customInput.style.display = 'block';
+  } else {
+    customInput.style.display = 'none';
+  }
+}
+
+// ゴール材料・機能の選択連動とテキスト自動構築
+function updateGoalText() {
+  const matSel = document.getElementById('goalMaterialSelect').value;
+  const matCustom = document.getElementById('goalMaterialCustom').value.trim();
+  const fnSel = document.getElementById('goalFunctionSelect').value;
+  const fnCustom = document.getElementById('goalFunctionCustom').value.trim();
+
+  let material = '';
+  if (matSel === '自由入力' || !matSel) {
+    material = matCustom || '【言語材料】';
+  } else {
+    material = matCustom ? `${matSel}（${matCustom}）` : matSel;
+  }
+
+  let functionText = '';
+  if (fnSel === '自由入力' || !fnSel) {
+    functionText = fnCustom || '【場面・機能】';
+  } else {
+    functionText = fnCustom ? `${fnSel}（${fnCustom}）` : fnSel;
+  }
+
+  if (material && functionText && matSel !== '' && fnSel !== '') {
+    document.getElementById('goal').value = `${material}を使って、${functionText}できるようにする。`;
+  }
+}
+
+document.getElementById('goalMaterialSelect').addEventListener('change', updateGoalText);
+document.getElementById('goalMaterialCustom').addEventListener('input', updateGoalText);
+document.getElementById('goalFunctionSelect').addEventListener('change', updateGoalText);
+document.getElementById('goalFunctionCustom').addEventListener('input', updateGoalText);
+
+function toggleCustomGoalMaterial() {
+  // 必要に応じた拡張用
+  updateGoalText();
+}
+
+function toggleCustomGoalFunction() {
+  // 必要に応じた拡張用
+  updateGoalText();
+}
+
+// チェックボックスの値取得（安全処理）
+function getCheckedValues(name) {
+  const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+  return Array.from(checkboxes).map(cb => cb.value);
+}
+
+// 出力項目の選択コントロール
+function selectAllOutput(selectAll) {
+  const checkboxes = document.querySelectorAll('input[name="output"]');
+  checkboxes.forEach(cb => cb.checked = selectAll);
+}
+
+function selectStandardOutput() {
+  const standardValues = [
+    "授業案（時間配分・教師と学習者の動き・教師の発話例）", 
+    "学習者用ワークシート・配布資料案", 
+    "評価基準（CAN-DOチェックリスト等）", 
+    "日本語教師向け指導メモ・留意点"
+  ];
+  const checkboxes = document.querySelectorAll('input[name="output"]');
+  checkboxes.forEach(cb => {
+    cb.checked = standardValues.includes(cb.value);
+  });
+}
+
+// プロンプト生成ロジック
+function generatePrompt() {
+  // 入力値の取得
+  const levels = getCheckedValues('level');
+  const levelText = levels.length > 0 ? levels.join(' / ') : 'レベル相応（AIにおまかせ）';
+
+  // 文法・言語材料
+  const grammarSel = document.getElementById('grammarSelect').value;
+  const grammarCustom = document.getElementById('grammarCustom').value.trim();
+  let grammarText = grammarSel;
+  if (grammarSel === 'その他') {
+    grammarText = grammarCustom ? `その他（${grammarCustom}）` : 'その他（指定）';
+  }
+
+  const topic = document.getElementById('topic').value.trim() || '指定なし（AIに最適提案を依頼）';
+  const lessonTime = document.getElementById('lessonTime').value;
+  const style = document.getElementById('style').value;
+  const text = document.getElementById('text').value.trim();
+  
+  // ゴール
+  let goal = document.getElementById('goal').value.trim();
+  if (!goal) {
+    goal = '日本語教育の学習項目・レベルに応じた適切な「〜を使って、…できるようにする」形式のコミュニケーション目標を設定してください。';
+  }
+
+  // 詳細項目
+  const stages = getCheckedValues('stage');
+  const stageText = stages.length > 0 ? stages.join('、') : 'AIが最適な段階を設定';
+  const position = document.getElementById('position').value;
+
+  const classFeatures = getCheckedValues('classFeature');
+  const classFeatureText = classFeatures.length > 0 ? classFeatures.join('、') : '特になし';
+  const classNote = document.getElementById('classNote').value.trim();
+
+  const actTime = document.getElementById('actTime').value;
+  const scales = getCheckedValues('scale');
+  const scaleText = scales.length > 0 ? scales.join('、') : 'AIが最適な形態を選択';
+
+  const purposes = getCheckedValues('purpose');
+  const purposeText = purposes.length > 0 ? purposes.join('、') : 'バランスよく設定';
+
+  const natures = getCheckedValues('nature');
+  const natureText = natures.length > 0 ? natures.join('、') : '授業のゴールに最適な性質をAIが選択';
+
+  const slas = getCheckedValues('sla');
+  const slaText = slas.length > 0 ? slas.join('、') : 'AIが適切な教授法を選択';
+
+  const outputs = getCheckedValues('output');
+  const outputText = outputs.length > 0 ? outputs.map(o => `- ${o}`).join('\n') : '- 授業案（標準）';
+
+  const freeInput = document.getElementById('freeInput').value.trim();
+
+  // 高度なプロンプトの組み立て
+  const prompt = `# 日本語教育 授業設計プロンプト依頼
+
+あなたは日本語教育および第二言語習得論（SLA）、日本語教授法に精通した優秀な日本語教育アドバイザー・シニア教師です。
+以下の【授業設計条件】に基づき、実際の日本語教室やオンラインレッスンでそのまま実施可能かつ質の高い授業指導案および関連資料を作成してください。
+
+---
+
+## 1. 授業基本情報
+- **日本語レベル**: ${levelText}
+- **文法・言語材料**: ${grammarText}
+- **トピック・テーマ**: ${topic}
+- **授業時間**: ${lessonTime}
+- **授業スタイル / アプローチ**: ${style}
+
+## 2. 授業のゴール（最重要目標）
+「〜を使って、…できるようにする」形式の目標：
+${goal}
+
+## 3. 学習者の属性と配慮事項
+- **学習者の特徴**: ${classFeatureText}
+${classNote ? `- **追加配慮事項**: ${classNote}` : ''}
+
+## 4. 活動の設計方針
+- **授業の段階**: ${stageText}
+- **活動の位置づけ**: ${position}
+- **メイン活動時間**: ${actTime}
+- **活動規模・形態**: ${scaleText}
+- **活動の目的**: ${purposeText}
+- **活動の性格・タイプ**: ${natureText}
+- **指導法・アプローチ**: ${slaText}
+
+## 5. 使用教材・テキスト / スクリプト
+${text ? text : '（指定なし：テーマや文法項目に沿った適切な会話例や例文・ショートテキストをAIで作成してください）'}
+
+## 6. AIへの追加自由指示
+${freeInput ? freeInput : '特になし'}
+
+---
+
+## 7. 出力要求項目
+以下の選択された項目をすべて漏れなく作成してください。
+
+${outputText}
+
+---
+
+## 8. 授業案作成における基本ルール・前提条件
+1. **実践性の重視**: 単なる文法知識の解説に終始せず、「学習者が実際に日本語を使って何ができるか（コミュニケーション能力の育成）」を最優先してください。
+2. **整合性の確保**: 「授業のゴール（〜を使って、…できるようにする） → 導入・練習 → 産出活動 → 評価基準」が一直線に整合するように設計してください。
+3. **現実的な時間配分**: 授業時間（${lessonTime}）を超過しないように各活動の分数を具体的に明示し、教師の過度な説明を控え、学習者がペアワーク等で実際に発話・運用する時間を十分に確保してください。
+4. **学習者への配慮**: クラス内のレベル差や多様な背景に対応できるよう、足場かけ（スキャフォールディング）や誤用訂正のポイントを明記してください。
+5. **事実に基づく生成**: 指定された教材が存在する場合はその内容を尊重し、勝手に存在しないデータを補完しないでください。
+
+---
+
+## 9. 最終確認（出力前の自己チェック）
+出力を作成する前に、以下の点を必ず確認し、満たしていることを確認してから回答を出力してください：
+- [ ] 授業時間の合計が ${lessonTime} 以内に収まっているか
+- [ ] 授業のゴール（「〜を使って、…できるようにする」）と設定された活動内容が完全に一致しているか
+- [ ] 学習者が実際に日本語を話す・書く・使う時間が十分に確保されているか
+- [ ] 日本語レベル（${levelText}）に対して難易度が適切か
+- [ ] 評価方法（CAN-DO等）が授業のゴールと整合しているか
+- [ ] 実際の日本語教室の現場で実施可能な現実的な手順になっているか
+
+Markdown形式で分かりやすく見やすいレイアウトで出力してください。`;
+
+  // 表示
+  const outputTextarea = document.getElementById('output');
+  outputTextarea.value = prompt;
+  document.getElementById('outputSection').style.display = 'block';
+
+  // 自動保存
+  saveToLocalStorage(false);
+
+  // 出力エリアへスムーズスクロール
+  document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+// クリップボードコピー機能
+function copyPrompt() {
+  const outputTextarea = document.getElementById('output');
+  if (!outputTextarea.value) return;
+
+  outputTextarea.select();
+  navigator.clipboard.writeText(outputTextarea.value).then(() => {
+    alert('プロンプトをクリップボードにコピーしました！AIチャットに貼り付けて使用してください。');
+  }).catch(err => {
+    alert('コピーに失敗しました。手動でテキストを選択してコピーしてください。');
+  });
+}
+
+// LocalStorage 保持・復元機能
+const STORAGE_KEY = 'tjl_designer_config';
+
+function saveToLocalStorage(showAlert = false) {
+  const data = {
+    mode: currentMode,
+    levels: getCheckedValues('level'),
+    grammarSelect: document.getElementById('grammarSelect').value,
+    grammarCustom: document.getElementById('grammarCustom').value,
+    topic: document.getElementById('topic').value,
+    lessonTime: document.getElementById('lessonTime').value,
+    style: document.getElementById('style').value,
+    text: document.getElementById('text').value,
+    goalMaterialSelect: document.getElementById('goalMaterialSelect').value,
+    goalMaterialCustom: document.getElementById('goalMaterialCustom').value,
+    goalFunctionSelect: document.getElementById('goalFunctionSelect').value,
+    goalFunctionCustom: document.getElementById('goalFunctionCustom').value,
+    goal: document.getElementById('goal').value,
+    stages: getCheckedValues('stage'),
+    position: document.getElementById('position').value,
+    classFeatures: getCheckedValues('classFeature'),
+    classNote: document.getElementById('classNote').value,
+    actTime: document.getElementById('actTime').value,
+    scales: getCheckedValues('scale'),
+    purposes: getCheckedValues('purpose'),
+    natures: getCheckedValues('nature'),
+    slas: getCheckedValues('sla'),
+    outputs: getCheckedValues('output'),
+    freeInput: document.getElementById('freeInput').value
+  };
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  if (showAlert) alert('現在の設定をブラウザに保存しました。');
+}
+
+function loadFromLocalStorage() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) {
+    alert('保存されたデータが見つかりません。');
+    return;
+  }
+
+  try {
+    const data = JSON.parse(saved);
+
+    if (data.mode) setMode(data.mode);
+    restoreCheckboxes('level', data.levels);
+    if (data.grammarSelect) {
+      document.getElementById('grammarSelect').value = data.grammarSelect;
+      toggleCustomGrammar();
+    }
+    if (data.grammarCustom) document.getElementById('grammarCustom').value = data.grammarCustom;
+    if (data.topic !== undefined) document.getElementById('topic').value = data.topic;
+    if (data.lessonTime) document.getElementById('lessonTime').value = data.lessonTime;
+    if (data.style) document.getElementById('style').value = data.style;
+    if (data.text !== undefined) document.getElementById('text').value = data.text;
+    
+    if (data.goalMaterialSelect) document.getElementById('goalMaterialSelect').value = data.goalMaterialSelect;
+    if (data.goalMaterialCustom) document.getElementById('goalMaterialCustom').value = data.goalMaterialCustom;
+    if (data.goalFunctionSelect) document.getElementById('goalFunctionSelect').value = data.goalFunctionSelect;
+    if (data.goalFunctionCustom) document.getElementById('goalFunctionCustom').value = data.goalFunctionCustom;
+    if (data.goal !== undefined) document.getElementById('goal').value = data.goal;
+
+    restoreCheckboxes('stage', data.stages);
+    if (data.position) document.getElementById('position').value = data.position;
+    restoreCheckboxes('classFeature', data.classFeatures);
+    if (data.classNote !== undefined) document.getElementById('classNote').value = data.classNote;
+    if (data.actTime) document.getElementById('actTime').value = data.actTime;
+
+    restoreCheckboxes('scale', data.scales);
+    restoreCheckboxes('purpose', data.purposes);
+    restoreCheckboxes('nature', data.natures);
+    restoreCheckboxes('sla', data.slas);
+    restoreCheckboxes('output', data.outputs);
+
+    if (data.freeInput !== undefined) document.getElementById('freeInput').value = data.freeInput;
+
+    alert('前回の設定を復元しました。');
+  } catch (e) {
+    alert('データの復元に失敗しました。');
+  }
+}
+
+function restoreCheckboxes(name, values) {
+  if (!values) return;
+  const checkboxes = document.querySelectorAll(`input[name="${name}"]`);
+  checkboxes.forEach(cb => {
+    cb.checked = values.includes(cb.value);
+  });
+}
+
+function resetForm() {
+  if (confirm('フォームの入力内容を初期状態に戻しますか？')) {
+    document.getElementById('designerForm').reset();
+    toggleCustomGrammar();
+    setMode('simple');
+    document.getElementById('outputSection').style.display = 'none';
+  }
+}
+
+// 初期化処理
+window.addEventListener('DOMContentLoaded', () => {
+  // 初期ロード時の設定
+});
+</script>
+</body>
+</html>
