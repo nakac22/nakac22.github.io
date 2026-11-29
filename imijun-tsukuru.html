@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>意味順つく〜る</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F2E8; --surface:#FFFFFF; --surface2:#FFF9EC; --ink:#1F2A2D; --muted:#5F6E70;
+    --line:#E3DCC8; --accent:#E4572E; --accent-ink:#fff; --teal:#0F766E; --gold:#E9A426;
+    --shadow:0 10px 30px rgba(31,42,45,.10); --radius:18px;
+    --box0:#E4572E; --box1:#0F766E; --box2:#D9930D; --box3:#2F6F9F; --box4:#7C5AA6; --box5:#C2436B;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#131819; --surface:#1E2628; --surface2:#232D2A; --ink:#F2EFE4; --muted:#A9B6B3; --line:#354143; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button,select,input:not([type="checkbox"]),textarea{ min-height:44px; }
+  button{cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  /* Intro */
+  .intro{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:stretch;margin-bottom:18px}
+  @media(max-width:720px){.intro{grid-template-columns:1fr}}
+  .intro-main{background:var(--ink);color:#FFF8E8;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}
+  .intro-main::after{content:"";position:absolute;right:-30px;bottom:-46px;width:170px;height:170px;border:26px solid rgba(255,255,255,.08);border-radius:50%}
+  .intro-main h1{font-size:clamp(26px,4.5vw,40px);line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
+  .intro-main h1 em{font-style:normal;color:#FFC24B}
+  .intro-main p{margin:0;color:#EDE6D2;max-width:34em;font-size:15.5px}
+  .mini-flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+  .mini-flow span{background:#fff;color:#1F2A2D;font-weight:800;border-radius:999px;padding:7px 13px;font-size:14px}
+  .mini-flow span small{display:block;font-size:11px;font-weight:700;opacity:.65;line-height:1.2}
+  .mini-flow .arr{background:transparent;color:#FFC24B;padding:7px 0}
+  .how{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .how h2{margin:0 0 8px;font-size:16px}
+  .how ol{margin:0;padding-left:1.25em;color:var(--muted);font-size:14.5px}
+  .how ol li{margin:4px 0}
+  .how ol li b{color:var(--ink)}
+  /* Mode tabs + set picker */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+  .tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .tabs button{border:0;background:transparent;color:var(--muted);font-weight:800;border-radius:999px;padding:8px 18px;min-height:44px}
+  .tabs button.active{background:var(--accent);color:var(--accent-ink)}
+  .setpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .setpick label{font-size:13px;font-weight:700;color:var(--muted)}
+  select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;max-width:100%}
+  /* Play */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+  @media(max-width:560px){.panel{padding:16px}}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13.5px;font-weight:700}
+  .stat b{font-size:16px;margin-left:4px}
+  .progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s ease}
+  .prompt{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border:1.5px dashed var(--gold);border-radius:16px;padding:14px 16px;margin-bottom:20px}
+  .prompt .badge{flex:none;background:var(--gold);color:#231a00;font-weight:800;font-size:12px;border-radius:8px;padding:3px 9px;margin-top:3px}
+  .prompt p{margin:0;font-size:19px;font-weight:800;line-height:1.45}
+  .prompt small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+  .boxes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .box{flex:1 1 150px;min-width:140px;border-radius:16px;border:2.5px solid var(--bc,#999);background:color-mix(in srgb, var(--bc) 7%, var(--surface));padding:10px 12px 14px;min-height:118px;display:flex;flex-direction:column;transition:box-shadow .15s, transform .15s}
+  .box.dragover{box-shadow:0 0 0 4px color-mix(in srgb, var(--bc) 35%, transparent);transform:translateY(-2px)}
+  .box.wrong{animation:shake .35s}
+  .box.right{box-shadow:0 0 0 3px color-mix(in srgb, var(--bc) 45%, transparent)}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @media (prefers-reduced-motion: reduce){ .box.wrong{animation:none} .progress i{transition:none} }
+  .box-label{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;color:var(--bc);margin-bottom:10px}
+  .box-label .num{background:var(--bc);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+  .box-label .en{font-size:11px;color:var(--muted);font-weight:700}
+  .slot{flex:1;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1.5px dashed color-mix(in srgb, var(--bc) 45%, transparent);padding:8px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface)}
+  .slot.filled{border-style:solid;border-color:transparent;background:transparent;padding:0}
+  .tray-label{font-weight:800;font-size:14px;margin:16px 0 8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .tray-label small{color:var(--muted);font-weight:500}
+  .tray{display:flex;flex-wrap:wrap;gap:10px;min-height:62px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .tray.dragover{outline:3px solid color-mix(in srgb, var(--teal) 40%, transparent)}
+  .tray .empty-note{color:var(--muted);font-size:14px;margin:auto}
+  .card{border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:800;box-shadow:0 3px 0 var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;line-height:1.3}
+  .card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+  .card.selected{outline:4px solid var(--gold);outline-offset:1px;transform:translateY(-3px)}
+  .card.inbox{width:100%;font-size:18px}
+  .card.used{display:none}
+  .feedback{min-height:30px;margin:14px 0 4px;font-weight:800;font-size:15.5px}
+  .feedback.ok{color:var(--teal)} .feedback.ng{color:var(--accent)} .feedback.info{color:var(--muted)}
+  .sentence-done{display:none;background:var(--teal);color:#fff;border-radius:16px;padding:16px 18px;margin:10px 0 4px}
+  .sentence-done.show{display:block}
+  .sentence-done .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.85}
+  .sentence-done .txt{font-size:clamp(20px,3.4vw,27px);font-weight:800;line-height:1.4}
+  .sentence-done .tr{opacity:.9;font-size:14.5px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;padding:10px 18px;min-height:48px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-size:16px;padding:10px 24px}
+  .btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .finish{display:none;text-align:center;padding:18px 6px 8px}
+  .finish.show{display:block}
+  .finish .big{font-size:30px;font-weight:800;margin:6px 0}
+  .finish p{color:var(--muted);margin:4px 0 16px}
+  .stars{font-size:30px;letter-spacing:.2em;color:var(--gold)}
+  /* Create */
+  .create-grid{display:grid;gap:18px}
+  .sec{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+  @media(max-width:560px){.sec{padding:16px}}
+  .sec h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+  .sec h2 .step{background:var(--ink);color:var(--bg);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none}
+  .sec .desc{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .boxedit-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+  .dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.15)}
+  .boxedit-row input[type="text"]{flex:1 1 140px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);color:var(--ink);font-weight:700}
+  .iconbtn{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;color:var(--ink);flex:none}
+  .iconbtn.danger{color:var(--accent)}
+  .form-grid{display:grid;gap:10px}
+  .field label{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+  .field label .req{color:var(--accent)}
+  .field input, .field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink)}
+  textarea{resize:vertical}
+  .form-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .sent-list{display:grid;gap:8px}
+  .sent-row{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+  .sent-row .txt{font-weight:800;flex:1 1 200px}
+  .sent-row .txt small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+  .sent-row .mini{border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 12px;font-weight:700;font-size:13.5px;min-height:40px}
+  .sent-row .mini.danger{color:var(--accent)}
+  .empty{color:var(--muted);background:var(--surface2);border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;font-size:14.5px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+  footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+  .shared-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb, var(--teal) 12%, var(--surface));border:1.5px solid var(--teal);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:700}
+  .shared-banner button{border:1.5px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:9px;padding:6px 12px;font-weight:800;min-height:40px;flex:none}
+  .share-out{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface2);color:var(--ink);font-size:13px;word-break:break-all}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="intro">
+    <div class="intro-main">
+      <h1><em>意味順つく〜る</em></h1>
+      <p>自分の好きな英文で、「意味順」をつくって、あそぼう！</p>
+      <div class="mini-flow" aria-hidden="true">
+        <span><small>誰が</small>I</span><span class="arr">→</span>
+        <span><small>どうする</small>have</span><span class="arr">→</span>
+        <span><small>何を</small>a pen</span>
+      </div>
+    </div>
+    <div class="how">
+      <h2>あそび方</h2>
+      <ol>
+        <li>意味のヒントを見て、作る文をイメージする</li>
+        <li>語句カードを<b>タップして選び、箱をタップ</b>（ドラッグでもOK）</li>
+        <li>全部入れたら<b>「答え合わせ」</b>。文が完成したら次の問題へ</li>
+      </ol>
+      <p class="note" style="margin-top:10px">先生は「つくる」タブで、箱の名前・順番と語句を自由に入れ替えられます。日本語なら「誰が → 何を → どうする」に変えるだけです。</p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="モード切り替え">
+      <button id="tabPlay" class="active" role="tab" aria-selected="true">▶ あそぶ</button>
+      <button id="tabCreate" role="tab" aria-selected="false">✎ つくる（先生モード）</button>
+    </div>
+    <div class="setpick">
+      <label for="setSelect">問題セット</label>
+      <select id="setSelect" aria-label="問題セットを選ぶ"></select>
+    </div>
+  </div>
+
+  <!-- ============ PLAY ============ -->
+  <main id="playView">
+    <div class="panel" id="gamePanel">
+      <div class="shared-banner hidden" id="sharedBanner">
+        <span>🔗 共有リンクから読み込んだセット「<b id="sharedBannerTitle"></b>」で遊んでいます。作り直したいときは「つくる」タブから編集して、新しいリンクを作れます。</span>
+        <button type="button" id="btnBannerCreate">このセットを編集する</button>
+      </div>
+      <div class="stats">
+        <span class="stat">問題 <b id="statQ">1 / 5</b></span>
+        <span class="stat">スコア <b id="statScore">0</b></span>
+        <span class="stat">連続正解 <b id="statStreak">0</b></span>
+        <span class="stat">正解 <b id="statCorrect">0</b></span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div>
+
+      <div id="questionArea">
+        <div class="prompt">
+          <span class="badge">めあて</span>
+          <div>
+            <p id="promptText">私はペンを持っています</p>
+            <small>この意味になるように、カードを箱に入れよう</small>
+          </div>
+        </div>
+
+        <div class="boxes" id="boxes"></div>
+
+        <div class="tray-label">語句カード <small>タップで選択 → 箱をタップ／ドラッグでも置けます。置いたカードを押すと戻ります</small></div>
+        <div class="tray" id="tray"></div>
+
+        <div class="feedback info" id="feedback" role="status" aria-live="polite">カードを選んで、合うと思う箱に入れてみよう。</div>
+
+        <div class="sentence-done" id="sentenceDone">
+          <div class="lbl">COMPLETED SENTENCE</div>
+          <div class="txt" id="doneText"></div>
+          <div class="tr" id="doneTr"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btnCheck">答え合わせ</button>
+          <button class="btn" id="btnHint">💡 ヒント（1つ置く）</button>
+          <button class="btn" id="btnReset">カードを戻す</button>
+          <button class="btn teal hidden" id="btnNext">次の問題 →</button>
+        </div>
+      </div>
+
+      <div class="finish" id="finishArea">
+        <div class="stars" id="finishStars">★★★</div>
+        <div class="big">全問クリア！</div>
+        <p id="finishText"></p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn primary" id="btnRestart">もう一度（シャッフル）</button>
+          <button class="btn" id="btnToCreate">自分の文を作ってみる</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ CREATE ============ -->
+  <main id="createView" class="hidden">
+    <div class="create-grid">
+
+      <section class="sec">
+        <h2><span class="step">1</span>箱（意味の役割）を決める</h2>
+        <p class="desc">箱の名前と順番が、その言語の「意味順」になります。よく使う型はワンタップで切り替えできます。</p>
+        <div class="preset-row">
+          <button class="chip" data-preset="enBasic">英語・基本：誰が → どうする → 何を</button>
+          <button class="chip" data-preset="enFull">英語・5箱：＋どこで → いつ</button>
+          <button class="chip" data-preset="jaBasic">日本語：誰が → 何を → どうする</button>
+          <button class="chip" data-preset="custom">マイセット（自由作成）</button>
+        </div>
+        <div id="boxEditor"></div>
+        <button class="btn" id="btnAddBox" style="margin-top:6px">＋ 箱を追加（最大6）</button>
+        <p class="note">箱を消すと、その箱に入っていた語句も各文から消えます。順番は ← → で入れ替えられます。</p>
+      </section>
+
+      <section class="sec">
+        <h2><span class="step">2</span>文を加える</h2>
+        <p class="desc">箱ごとに語句を入力してください。ゲームでは、この語句がシャッフルされてカードになります。</p>
+        <div class="form-grid">
+          <div class="form-parts" id="sentenceFormParts"></div>
+          <div class="field">
+            <label for="sfHint">意味・ヒント（学習者に見せる文）<span class="req">＊</span></label>
+            <input type="text" id="sfHint" placeholder="例：私はペンを持っています ／ I have a pen.">
+          </div>
+          <div>
+            <button class="btn primary" id="btnAddSentence">この文を追加する</button>
+            <span class="feedback info" id="addFeedback" style="display:inline-block;margin-left:10px"></span>
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+        <div class="field">
+          <label for="bulkText">まとめて追加（1行に1文、「|」で区切る。最後に「| 意味」を付けてもOK）</label>
+          <textarea id="bulkText" rows="4" placeholder="I | have | a pen | 私はペンを持っています&#10;She | plays | soccer | 彼女はサッカーをします"></textarea>
+        </div>
+        <button class="btn" id="btnBulk" style="margin-top:10px">まとめて追加する</button>
+      </section>
+
+      <section class="sec">
+        <h2><span class="step">3</span>いまの文を確認する</h2>
+        <p class="desc">追加した文は、そのまま「あそぶ」で出題されます。「この文で遊ぶ」を押すと、その文からゲームが始まります。</p>
+        <div class="sent-list" id="sentenceList"></div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn teal" id="btnPlayNow">▶ このセットで遊ぶ</button>
+          <button class="btn" id="btnCopySet">セットをテキストでコピー</button>
+        </div>
+        <p class="note">追加した文は、このページを開いている間だけ有効です。学生にそのまま渡したいときは、下の「4 URLで共有する」でリンク用コードを作ってください。テキストでコピーしておけば、「まとめて追加」に貼って復元もできます。</p>
+      </section>
+
+      <section class="sec">
+        <h2><span class="step">4</span>URLで共有する</h2>
+        <p class="desc">いま選んでいるセット（箱の名前・順番と全ての文）を、URLの末尾に付けるコードに変換します。学生がそのリンクを開くと、先生のセットがそのまま表示されて、すぐに遊べます。データはリンクの中だけに入っていて、サーバーには送られません。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="shareTitle">共有するときのセット名</label>
+            <input type="text" id="shareTitle" placeholder="例：英語・第3課（意味順）">
+          </div>
+          <div>
+            <button class="btn primary" id="btnMakeLink">リンク用コードを作成する</button>
+            <span class="feedback info" id="shareFeedback" style="display:inline-block;margin-left:10px"></span>
+          </div>
+          <div class="field">
+            <label for="shareOut">共有用コード（このページのアドレスの末尾に付ける部分）</label>
+            <textarea class="share-out" id="shareOut" rows="3" readonly placeholder="「リンク用コードを作成する」を押すと、ここに #set=… から始まるコードが表示されます"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn teal" id="btnCopyLink">コードをコピー</button>
+            <button class="btn" id="btnApplyHash">このページのアドレスに反映する</button>
+          </div>
+          <p class="note" id="shareWarn" style="margin-top:0">送り方：①公開リンク（またはダウンロードしたHTMLファイルを開いたときのアドレス）の末尾に、このコードを付け足して送ります。②「このページのアドレスに反映する」を押すと、このページのアドレス自体が共有用になるので、そのアドレスをコピーしても送れます（ダウンロード版で開いているときに確実です）。</p>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+        <div class="form-grid">
+          <div class="field">
+            <label for="shareIn">共有リンク・コードを読み込む</label>
+            <input type="text" id="shareIn" placeholder="受け取ったリンク全体、または #set=… のコードをここに貼り付け">
+          </div>
+          <div>
+            <button class="btn" id="btnLoadShared">読み込んで遊ぶ</button>
+            <span class="feedback info" id="loadFeedback" style="display:inline-block;margin-left:10px"></span>
+          </div>
+          <p class="note" style="margin-top:0">リンクを開いてもセットが自動で出ない場合は、リンク全体をここに貼り付けると同じセットで遊べます。</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>意味順つく〜る — 自分の好きな英文で、「意味順」をつくって、あそぼう！</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PALETTE = ["#E4572E","#0F766E","#D9930D","#2F6F9F","#7C5AA6","#C2436B"];
+  var uid = 1;
+  function nid(p){ return p + (uid++); }
+  function box(label){ return { id: nid("b"), label: label, color: PALETTE[(uid-2)%PALETTE.length] }; }
+  function sent(parts, hint){ return { id: nid("s"), parts: parts, hint: hint }; }
+  // parts are arrays aligned to boxes order at creation time; we convert to map by box id below per set.
+
+  function makeSet(title, boxLabels, rows){
+    var boxes = boxLabels.map(function(l,i){ return { id: nid("b"), label:l, color: PALETTE[i%PALETTE.length] }; });
+    var sentences = rows.map(function(r){
+      var parts = {};
+      boxes.forEach(function(b,i){ parts[b.id] = r.parts[i] || ""; });
+      return { id: nid("s"), parts: parts, hint: r.hint };
+    });
+    return { title: title, boxes: boxes, sentences: sentences };
+  }
+
+  var sets = {
+    enBasic: makeSet("英語・基本（誰が→どうする→何を）",
+      ["誰が","どうする","何を"],
+      [
+        {parts:["I","have","a pen"], hint:"私はペンを持っています"},
+        {parts:["She","plays","soccer"], hint:"彼女はサッカーをします"},
+        {parts:["They","eat","sushi"], hint:"彼らは寿司を食べます"},
+        {parts:["My brother","reads","a book"], hint:"私の兄（弟）は本を読みます"},
+        {parts:["We","watch","TV"], hint:"私たちはテレビを見ます"},
+        {parts:["The cat","drinks","milk"], hint:"その猫はミルクを飲みます"}
+      ]),
+    enFull: makeSet("英語・5箱（＋どこで・いつ）",
+      ["誰が","どうする","何を","どこで","いつ"],
+      [
+        {parts:["I","play","soccer","in the park","on Sunday"], hint:"私は日曜日に公園でサッカーをします"},
+        {parts:["She","reads","a book","in the library","after school"], hint:"彼女は放課後、図書館で本を読みます"},
+        {parts:["We","eat","lunch","at school","every day"], hint:"私たちは毎日、学校で昼ごはんを食べます"},
+        {parts:["They","study","English","in the classroom","in the morning"], hint:"彼らは朝、教室で英語を勉強します"}
+      ]),
+    jaBasic: makeSet("日本語（誰が→何を→どうする）",
+      ["誰が","何を","どうする"],
+      [
+        {parts:["私は","ペンを","買います"], hint:"I buy a pen.（わたしは ペンを かいます）"},
+        {parts:["彼女は","本を","読みます"], hint:"She reads a book.（かのじょは ほんを よみます）"},
+        {parts:["学生は","日本語を","勉強します"], hint:"The student studies Japanese.（がくせいは にほんごを べんきょうします）"},
+        {parts:["猫は","水を","飲みます"], hint:"The cat drinks water.（ねこは みずを のみます）"},
+        {parts:["先生は","手紙を","書きます"], hint:"The teacher writes a letter.（せんせいは てがみを かきます）"}
+      ]),
+    custom: makeSet("マイセット（自由作成）",
+      ["誰が","どうする","何を"],
+      [
+        {parts:["You","like","music"], hint:"あなたは音楽が好きです"}
+      ])
+  };
+
+  // ---------- state ----------
+  var currentSetId = "enBasic";
+  var order = [], pos = 0, score = 0, streak = 0, correctCount = 0;
+  var cards = [];           // {cid, text, boxId}
+  var placements = {};      // boxId -> cid | null
+  var selectedCid = null;
+  var solved = false, hintUsed = false;
+
+  function set(){ return sets[currentSetId]; }
+  function $(id){ return document.getElementById(id); }
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function isJapaneseSet(){ return currentSetId==="jaBasic" || /[ぁ-んァ-ン一-龥]/.test((set().sentences[0] && set().sentences[0].parts[set().boxes[0].id])||""); }
+  function joinSentence(s){
+    var texts = set().boxes.map(function(b){ return s.parts[b.id]||""; }).filter(Boolean);
+    var joined = isJapaneseSet() ? texts.join("") : texts.join(" ");
+    if(isJapaneseSet()){ if(!/[。！？]$/.test(joined)) joined += "。"; }
+    else { joined = joined.charAt(0).toUpperCase()+joined.slice(1); if(!/[.!?]$/.test(joined)) joined += "."; }
+    return joined;
+  }
+  var toastTimer=null;
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600); }
+  function beep(ok){
+    try{
+      var Ctx = window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+      var ctx = beep.ctx || (beep.ctx = new Ctx());
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = ok? 660:220; g.gain.value=.08;
+      o.start(); if(ok){ setTimeout(function(){o.frequency.value=880;},110); }
+      setTimeout(function(){o.stop();}, ok?260:200);
+    }catch(e){}
+  }
+
+  // ---------- set selector ----------
+  function renderSetOptions(){
+    var sel=$("setSelect"); sel.innerHTML="";
+    Object.keys(sets).forEach(function(k){
+      var o=document.createElement("option"); o.value=k; o.textContent=sets[k].title+"（"+sets[k].sentences.length+"文）"; sel.appendChild(o);
+    });
+    sel.value=currentSetId;
+  }
+  $("setSelect").addEventListener("change", function(){ currentSetId=this.value; startGame(true); renderCreate(); $("shareTitle").value=set().title; $("shareOut").value=""; $("shareFeedback").textContent=""; });
+
+  // ---------- tabs ----------
+  function showView(which){
+    var play = which==="play";
+    $("playView").classList.toggle("hidden", !play);
+    $("createView").classList.toggle("hidden", play);
+    $("tabPlay").classList.toggle("active", play);
+    $("tabCreate").classList.toggle("active", !play);
+    $("tabPlay").setAttribute("aria-selected", play);
+    $("tabCreate").setAttribute("aria-selected", !play);
+    if(!play) renderCreate();
+  }
+  $("tabPlay").addEventListener("click", function(){ showView("play"); });
+  $("tabCreate").addEventListener("click", function(){ showView("create"); });
+  $("btnToCreate").addEventListener("click", function(){ showView("create"); });
+
+  // ---------- game ----------
+  function startGame(shuffleOrder){
+    var bn=$("sharedBanner");
+    if(bn){ var isShared = (currentSetId==="shared" && !!sets.shared); bn.classList.toggle("hidden", !isShared); if(isShared) $("sharedBannerTitle").textContent=set().title; }
+    var s=set();
+    order = shuffleOrder ? shuffle(s.sentences.map(function(_,i){return i;})) : s.sentences.map(function(_,i){return i;});
+    pos=0; score=0; streak=0; correctCount=0;
+    $("finishArea").classList.remove("show");
+    $("questionArea").classList.remove("hidden");
+    if(s.sentences.length===0){
+      $("promptText").textContent="まだ文がありません";
+      $("boxes").innerHTML=""; $("tray").innerHTML='<span class="empty-note">「つくる」タブで文を追加してください。</span>';
+      setFeedback("info","このセットには文がありません。「つくる」から追加してね。");
+      renderStats(); return;
+    }
+    loadQuestion();
+  }
+  function currentSentence(){ return set().sentences[order[pos]]; }
+  function loadQuestion(){
+    var s=set(), q=currentSentence();
+    solved=false; hintUsed=false; selectedCid=null; placements={};
+    cards = s.boxes.filter(function(b){ return (q.parts[b.id]||"").trim()!==""; })
+      .map(function(b){ return { cid: nid("c"), text: q.parts[b.id], boxId: b.id }; });
+    cards = shuffle(cards);
+    // ensure not already in correct order when >1 card (reshuffle once if identical)
+    if(cards.length>1 && cards.every(function(c,i){ return c.boxId===s.boxes.filter(function(b){return (q.parts[b.id]||"").trim()!=="";})[i].id; })){ cards = shuffle(cards); }
+    s.boxes.forEach(function(b){ placements[b.id]=null; });
+    $("promptText").textContent = q.hint || "（ヒントなし）";
+    $("sentenceDone").classList.remove("show");
+    $("btnNext").classList.add("hidden");
+    $("btnCheck").disabled=false; $("btnHint").disabled=false;
+    setFeedback("info","カードを選んで、合うと思う箱に入れてみよう。");
+    renderBoxes(); renderTray(); renderStats();
+  }
+  function renderStats(){
+    var total=set().sentences.length;
+    $("statQ").textContent = total? (Math.min(pos+1,total)+" / "+total) : "0 / 0";
+    $("statScore").textContent=score;
+    $("statStreak").textContent=streak;
+    $("statCorrect").textContent=correctCount+" / "+total;
+    $("progressBar").style.width = total? ((correctCount/total)*100)+"%" : "0%";
+  }
+  function setFeedback(kind,msg){ var f=$("feedback"); f.className="feedback "+kind; f.textContent=msg; }
+  function cardById(cid){ for(var i=0;i<cards.length;i++) if(cards[i].cid===cid) return cards[i]; return null; }
+  function placedCid(boxId){ return placements[boxId]; }
+  function isPlaced(cid){ return Object.keys(placements).some(function(k){return placements[k]===cid;}); }
+
+  function renderBoxes(){
+    var s=set(), wrap=$("boxes"); wrap.innerHTML="";
+    s.boxes.forEach(function(b,idx){
+      var div=document.createElement("div"); div.className="box"; div.style.setProperty("--bc", b.color);
+      div.setAttribute("data-box", b.id);
+      var cid=placedCid(b.id);
+      var inner='<div class="box-label"><span class="num">'+(idx+1)+'</span>'+esc(b.label)+'</div>';
+      if(cid){
+        var c=cardById(cid);
+        inner+='<div class="slot filled"><button type="button" class="card inbox" data-card="'+c.cid+'" title="押すとカード置き場に戻ります">'+esc(c.text)+'</button></div>';
+      } else {
+        inner+='<div class="slot">ここにカードを入れる</div>';
+      }
+      div.innerHTML=inner;
+      div.addEventListener("click", function(e){
+        if(e.target.closest("[data-card]")) return; // handled by card click
+        onBoxTap(b.id);
+      });
+      div.addEventListener("dragover", function(e){ e.preventDefault(); div.classList.add("dragover"); });
+      div.addEventListener("dragleave", function(){ div.classList.remove("dragover"); });
+      div.addEventListener("drop", function(e){ e.preventDefault(); div.classList.remove("dragover"); var cid2=e.dataTransfer.getData("text/plain"); if(cid2) placeCard(cid2, b.id); });
+      wrap.appendChild(div);
+    });
+    wrap.querySelectorAll("[data-card]").forEach(function(el){
+      el.addEventListener("click", function(){ if(!solved) returnCard(el.getAttribute("data-card")); });
+    });
+  }
+  function renderTray(){
+    var tray=$("tray"); tray.innerHTML="";
+    var remaining = cards.filter(function(c){ return !isPlaced(c.cid); });
+    if(remaining.length===0){ tray.innerHTML='<span class="empty-note">カードは全部箱に入りました。「答え合わせ」を押してみよう！</span>'; }
+    remaining.forEach(function(c){
+      var btn=document.createElement("button"); btn.type="button"; btn.className="card"+(selectedCid===c.cid?" selected":"");
+      btn.textContent=c.text; btn.draggable=true; btn.setAttribute("data-tray-card", c.cid);
+      btn.addEventListener("click", function(){
+        if(solved) return;
+        selectedCid = (selectedCid===c.cid? null : c.cid); renderTray();
+        if(selectedCid) setFeedback("info","「"+c.text+"」を選んだよ。入れたい箱をタップしてね。");
+      });
+      btn.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", c.cid); selectedCid=c.cid; });
+      tray.appendChild(btn);
+    });
+    tray.ondragover=function(e){ e.preventDefault(); tray.classList.add("dragover"); };
+    tray.ondragleave=function(){ tray.classList.remove("dragover"); };
+    tray.ondrop=function(e){ e.preventDefault(); tray.classList.remove("dragover"); var cid=e.dataTransfer.getData("text/plain"); if(cid) returnCard(cid); };
+  }
+  function placeCard(cid, boxId){
+    if(solved) return;
+    var occupant = placements[boxId];
+    if(occupant===cid) return;
+    // remove card from any other box
+    Object.keys(placements).forEach(function(k){ if(placements[k]===cid) placements[k]=null; });
+    placements[boxId]=cid;
+    selectedCid=null;
+    renderBoxes(); renderTray();
+    setFeedback("info","置けたよ。残りのカードも入れてみよう。");
+  }
+  function returnCard(cid){
+    Object.keys(placements).forEach(function(k){ if(placements[k]===cid) placements[k]=null; });
+    if(selectedCid===cid) selectedCid=null;
+    renderBoxes(); renderTray();
+  }
+  function onBoxTap(boxId){
+    if(solved) return;
+    if(selectedCid){ placeCard(selectedCid, boxId); return; }
+    var cid=placedCid(boxId);
+    if(cid) returnCard(cid);
+  }
+
+  $("btnReset").addEventListener("click", function(){
+    if(solved) return;
+    set().boxes.forEach(function(b){ placements[b.id]=null; });
+    selectedCid=null; renderBoxes(); renderTray();
+    setFeedback("info","カードを全部戻しました。もう一度考えてみよう。");
+  });
+  $("btnHint").addEventListener("click", function(){
+    if(solved) return;
+    var s=set();
+    for(var i=0;i<s.boxes.length;i++){
+      var b=s.boxes[i];
+      var correct = cards.filter(function(c){return c.boxId===b.id;})[0];
+      if(!correct) continue;
+      if(placements[b.id]!==correct.cid){
+        placeCard(correct.cid, b.id);
+        hintUsed=true;
+        setFeedback("info","ヒント：「"+b.label+"」の箱に「"+correct.text+"」を置きました。");
+        return;
+      }
+    }
+    setFeedback("info","ヒントはもう必要ないみたい。全部合っているはずだよ。");
+  });
+  $("btnCheck").addEventListener("click", function(){
+    if(solved) return;
+    var s=set();
+    var empty = s.boxes.some(function(b){ return cards.some(function(c){return c.boxId===b.id;}) && !placements[b.id]; });
+    if(empty){ setFeedback("ng","まだ空いている箱があります。全部のカードを入れてから答え合わせしよう。"); return; }
+    var wrong=[];
+    s.boxes.forEach(function(b){
+      var correct = cards.filter(function(c){return c.boxId===b.id;})[0];
+      if(correct && placements[b.id]!==correct.cid) wrong.push(b);
+    });
+    if(wrong.length===0){
+      solved=true; correctCount++;
+      var gain = hintUsed? 50 : 100 + Math.min(streak*10,50);
+      score+=gain; streak++;
+      var q=currentSentence();
+      $("doneText").textContent=joinSentence(q);
+      $("doneTr").textContent=q.hint||"";
+      $("sentenceDone").classList.add("show");
+      setFeedback("ok","🎉 正解！ +"+gain+"点。文が完成しました。");
+      $("btnNext").classList.remove("hidden");
+      $("btnNext").textContent = (pos>=order.length-1) ? "結果を見る →" : "次の問題 →";
+      $("btnCheck").disabled=true; $("btnHint").disabled=true;
+      // paint correct boxes
+      document.querySelectorAll(".box").forEach(function(el){ el.classList.add("right"); });
+      beep(true); renderStats();
+    } else {
+      streak=0;
+      setFeedback("ng","おしい！ "+wrong.length+"つの箱が合いません。赤く揺れた箱を見直してみよう。");
+      document.querySelectorAll(".box").forEach(function(el){
+        var bid=el.getAttribute("data-box");
+        if(wrong.some(function(b){return b.id===bid;})){ el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong"); }
+      });
+      beep(false); renderStats();
+    }
+  });
+  $("btnNext").addEventListener("click", function(){
+    if(pos>=order.length-1){ showFinish(); return; }
+    pos++; loadQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  function showFinish(){
+    $("questionArea").classList.add("hidden");
+    var f=$("finishArea"); f.classList.add("show");
+    var total=set().sentences.length;
+    var ratio = total? correctCount/total : 0;
+    $("finishStars").textContent = ratio>=0.9? "★★★" : ratio>=0.6? "★★☆" : "★☆☆";
+    $("finishText").textContent = total+"文に挑戦して "+correctCount+"文正解、スコアは "+score+"点でした。箱の順番（意味順）を意識すると、もっと速く組み立てられます。";
+    $("progressBar").style.width="100%";
+  }
+  $("btnRestart").addEventListener("click", function(){ startGame(true); window.scrollTo({top:0,behavior:"smooth"}); });
+  $("btnPlayNow").addEventListener("click", function(){ showView("play"); startGame(true); });
+
+  // ---------- create ----------
+  function renderCreate(){ renderBoxEditor(); renderSentenceForm(); renderSentenceList(); renderSetOptions(); $("setSelect").value=currentSetId; }
+  function renderBoxEditor(){
+    var s=set(), wrap=$("boxEditor"); wrap.innerHTML="";
+    s.boxes.forEach(function(b,idx){
+      var row=document.createElement("div"); row.className="boxedit-row";
+      row.innerHTML='<span class="dot" style="background:'+b.color+'"></span>';
+      var inp=document.createElement("input"); inp.type="text"; inp.value=b.label; inp.setAttribute("aria-label","箱"+(idx+1)+"の名前");
+      inp.addEventListener("change", function(){ b.label = inp.value.trim()||b.label; renderSentenceForm(); toast("箱の名前を「"+b.label+"」にしました"); });
+      var left=document.createElement("button"); left.className="iconbtn"; left.textContent="←"; left.title="左へ"; left.disabled=idx===0;
+      left.addEventListener("click", function(){ var t=s.boxes[idx-1]; s.boxes[idx-1]=b; s.boxes[idx]=t; renderBoxEditor(); renderSentenceForm(); });
+      var right=document.createElement("button"); right.className="iconbtn"; right.textContent="→"; right.title="右へ"; right.disabled=idx===s.boxes.length-1;
+      right.addEventListener("click", function(){ var t=s.boxes[idx+1]; s.boxes[idx+1]=b; s.boxes[idx]=t; renderBoxEditor(); renderSentenceForm(); });
+      var del=document.createElement("button"); del.className="iconbtn danger"; del.textContent="✕"; del.title="この箱を削除";
+      del.addEventListener("click", function(){
+        if(s.boxes.length<=2){ toast("箱は2つ以上必要です"); return; }
+        s.boxes.splice(idx,1);
+        s.sentences.forEach(function(sn){ delete sn.parts[b.id]; });
+        renderCreate();
+      });
+      row.appendChild(inp); row.appendChild(left); row.appendChild(right); row.appendChild(del);
+      wrap.appendChild(row);
+    });
+    $("btnAddBox").disabled = s.boxes.length>=6;
+  }
+  $("btnAddBox").addEventListener("click", function(){
+    var s=set(); if(s.boxes.length>=6) return;
+    var nb={ id:nid("b"), label:"新しい箱", color:PALETTE[s.boxes.length%PALETTE.length] };
+    s.boxes.push(nb); renderCreate(); toast("箱を追加しました。名前を付けてください");
+  });
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentSetId = btn.getAttribute("data-preset");
+      renderSetOptions(); renderCreate(); startGame(true);
+      $("shareTitle").value=set().title; $("shareOut").value=""; $("shareFeedback").textContent="";
+      toast("「"+set().title+"」に切り替えました");
+    });
+  });
+  function renderSentenceForm(){
+    var s=set(), wrap=$("sentenceFormParts"); wrap.innerHTML="";
+    s.boxes.forEach(function(b){
+      var d=document.createElement("div"); d.className="field";
+      d.innerHTML='<label style="color:'+b.color+'">'+esc(b.label)+'</label>';
+      var inp=document.createElement("input"); inp.type="text"; inp.id="sf-"+b.id; inp.placeholder="例："+(b.label==="誰が"?"I ／ 私は": b.label==="何を"?"a pen ／ ペンを":"have ／ 買います");
+      d.appendChild(inp); wrap.appendChild(d);
+    });
+  }
+  function addSentenceFromForm(){
+    var s=set(), parts={}, filled=0;
+    s.boxes.forEach(function(b){
+      var v=($("sf-"+b.id).value||"").trim(); parts[b.id]=v; if(v) filled++;
+    });
+    var hint=($("sfHint").value||"").trim();
+    if(filled < 2){ $("addFeedback").textContent="語句を2つ以上入力してください。"; return false; }
+    if(!hint){ $("addFeedback").textContent="意味・ヒントも入力してください（学習者への出題文になります）。"; return false; }
+    s.sentences.push({ id:nid("s"), parts:parts, hint:hint });
+    s.boxes.forEach(function(b){ $("sf-"+b.id).value=""; }); $("sfHint").value="";
+    $("addFeedback").textContent="追加しました！（全"+s.sentences.length+"文）";
+    renderSentenceList(); renderSetOptions(); $("setSelect").value=currentSetId;
+    return true;
+  }
+  $("btnAddSentence").addEventListener("click", addSentenceFromForm);
+  $("btnBulk").addEventListener("click", function(){
+    var s=set(), lines=$("bulkText").value.split(/\n/).map(function(x){return x.trim();}).filter(Boolean);
+    var added=0;
+    lines.forEach(function(line){
+      var segs=line.split(/\||｜|／/).map(function(x){return x.trim();});
+      if(segs.length < s.boxes.length) return;
+      var hint="";
+      if(segs.length > s.boxes.length) hint = segs.slice(s.boxes.length).join(" ");
+      var parts={}; s.boxes.forEach(function(b,i){ parts[b.id]=segs[i]||""; });
+      if(Object.keys(parts).filter(function(k){return parts[k];}).length>=2){
+        s.sentences.push({ id:nid("s"), parts:parts, hint:hint||"（ヒントなし）" }); added++;
+      }
+    });
+    if(added){ $("bulkText").value=""; toast(added+"文を追加しました"); renderSentenceList(); renderSetOptions(); $("setSelect").value=currentSetId; }
+    else toast("追加できませんでした。箱の数に合わせて「|」で区切ってください");
+  });
+  function renderSentenceList(){
+    var s=set(), wrap=$("sentenceList"); wrap.innerHTML="";
+    if(s.sentences.length===0){ wrap.innerHTML='<div class="empty">まだ文がありません。上のフォームから追加してください。</div>'; return; }
+    s.sentences.forEach(function(sn,idx){
+      var row=document.createElement("div"); row.className="sent-row";
+      var txt=document.createElement("div"); txt.className="txt";
+      txt.innerHTML=esc(joinSentence(sn))+'<small>'+esc(sn.hint||"")+'</small>';
+      var play=document.createElement("button"); play.className="mini"; play.textContent="この文で遊ぶ";
+      play.addEventListener("click", function(){
+        order = s.sentences.map(function(_,i){return i;});
+        // move chosen sentence first, keep session scores
+        order.splice(order.indexOf(idx),1); order.unshift(idx);
+        pos=0; $("finishArea").classList.remove("show"); $("questionArea").classList.remove("hidden");
+        showView("play"); loadQuestion(); window.scrollTo({top:0,behavior:"smooth"});
+      });
+      var del=document.createElement("button"); del.className="mini danger"; del.textContent="削除";
+      del.addEventListener("click", function(){ s.sentences.splice(idx,1); renderSentenceList(); renderSetOptions(); $("setSelect").value=currentSetId; });
+      row.appendChild(txt); row.appendChild(play); row.appendChild(del);
+      wrap.appendChild(row);
+    });
+  }
+  $("btnCopySet").addEventListener("click", function(){
+    var s=set();
+    var lines=s.sentences.map(function(sn){
+      var segs=s.boxes.map(function(b){ return sn.parts[b.id]||""; });
+      return segs.join(" | ")+(sn.hint? " | "+sn.hint : "");
+    });
+    var text="# "+s.title+"\n# 箱："+s.boxes.map(function(b){return b.label;}).join(" → ")+"\n"+lines.join("\n");
+    function done(){ toast("セットをコピーしました。「まとめて追加」に貼れば復元できます"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("コピーできませんでした"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // ---------- URL sharing ----------
+  function utf8ToB64url(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function b64urlToUtf8(s){
+    s = String(s).replace(/-/g,"+").replace(/_/g,"/");
+    while(s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function buildPayload(){
+    var s = set();
+    var title = (($("shareTitle").value||"").trim() || s.title).slice(0,60);
+    var data = {
+      v: 1,
+      t: title,
+      b: s.boxes.map(function(b){ return b.label; }),
+      s: s.sentences.map(function(sn){
+        return [ s.boxes.map(function(b){ return sn.parts[b.id]||""; }), sn.hint||"" ];
+      })
+    };
+    return utf8ToB64url(JSON.stringify(data));
+  }
+  function decodePayload(payload){
+    var data = JSON.parse(b64urlToUtf8(payload));
+    if(!data || !Array.isArray(data.b) || !Array.isArray(data.s)) throw new Error("bad data");
+    if(data.b.length < 2 || data.b.length > 6) throw new Error("bad boxes");
+    if(data.s.length < 1 || data.s.length > 60) throw new Error("bad sentences");
+    var labels = data.b.map(function(l){ l = String(l==null?"":l).trim().slice(0,30); if(!l) throw new Error("empty label"); return l; });
+    var rows = data.s.map(function(entry){
+      if(!Array.isArray(entry) || !Array.isArray(entry[0]) || entry[0].length !== labels.length) throw new Error("bad row");
+      var parts = entry[0].map(function(p){ return String(p==null?"":p).trim().slice(0,100); });
+      var filled = parts.filter(Boolean).length;
+      if(filled < 2) throw new Error("row too empty");
+      return { parts: parts, hint: String(entry[1]==null?"":entry[1]).slice(0,200) || "（ヒントなし）" };
+    });
+    var title = String(data.t==null?"":data.t).trim().slice(0,60) || "共有されたセット";
+    return makeSet(title, labels, rows);
+  }
+  function extractPayload(text){
+    var m = /set=([A-Za-z0-9\-_]+)/.exec(String(text||""));
+    if(m) return m[1];
+    var t = String(text||"").trim().replace(/^#/, "");
+    return /^[A-Za-z0-9\-_]+$/.test(t) ? t : null;
+  }
+  function getUrlPayload(){
+    try{
+      var p = extractPayload(window.location.hash || "");
+      if(p) return p;
+      p = extractPayload(window.location.search || "");
+      return p;
+    }catch(e){ return null; }
+  }
+  function applySharedSet(decoded){
+    sets.shared = decoded;
+    currentSetId = "shared";
+    renderSetOptions();
+    $("setSelect").value = "shared";
+    startGame(true);
+  }
+  function syncShareTitle(){
+    var inp = $("shareTitle");
+    if(inp && !inp.value) inp.value = set().title;
+  }
+  $("btnBannerCreate").addEventListener("click", function(){ showView("create"); });
+  $("btnMakeLink").addEventListener("click", function(){
+    if(set().sentences.length === 0){ $("shareFeedback").textContent = "文がありません。先に文を追加してください。"; return; }
+    var frag = "#set=" + buildPayload();
+    $("shareOut").value = frag;
+    $("shareFeedback").textContent = "作成しました！（全" + set().sentences.length + "文）";
+    if(frag.length > 1800){
+      $("shareWarn").textContent = "⚠ コードが長めです（約" + frag.length + "文字）。文が多いと、送り方によってはリンクが途中で切れることがあります。文を減らして分けるか、「セットをテキストでコピー」を併用してください。送り方：公開リンク（またはダウンロードしたHTMLファイルを開いたときのアドレス）の末尾にこのコードを付け足して送ります。";
+    } else {
+      $("shareWarn").textContent = "コードの長さ：約" + frag.length + "文字。送り方：①公開リンク（またはダウンロードしたHTMLファイルを開いたときのアドレス）の末尾に、このコードを付け足して送ります。②「このページのアドレスに反映する」を押すと、このページのアドレス自体が共有用になるので、そのアドレスをコピーしても送れます（ダウンロード版で開いているときに確実です）。";
+    }
+  });
+  $("btnCopyLink").addEventListener("click", function(){
+    var out = $("shareOut");
+    if(!out.value){
+      if(set().sentences.length === 0){ toast("文がありません。先に文を追加してください"); return; }
+      out.value = "#set=" + buildPayload();
+    }
+    function done(){ toast("共有用コードをコピーしました。ページのアドレスの末尾に付けて送ってください"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(out.value).then(done, function(){ fallback(); }); }
+    else fallback();
+    function fallback(){
+      out.focus(); out.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("コピーできませんでした。コードを長押し／右クリックでコピーしてください"); }
+    }
+  });
+  $("btnApplyHash").addEventListener("click", function(){
+    var out = $("shareOut");
+    if(!out.value){
+      if(set().sentences.length === 0){ toast("文がありません。先に文を追加してください"); return; }
+      out.value = "#set=" + buildPayload();
+    }
+    try{ history.replaceState(null, "", out.value); }
+    catch(e){ try{ window.location.hash = out.value; }catch(e2){} }
+    toast("アドレス欄のURLが共有用になりました。そのURLをコピーして送ってください");
+  });
+  $("btnLoadShared").addEventListener("click", function(){
+    var payload = extractPayload($("shareIn").value);
+    if(!payload){ $("loadFeedback").textContent = "リンクまたはコードを貼り付けてください。"; return; }
+    try{
+      var decoded = decodePayload(payload);
+      applySharedSet(decoded);
+      showView("play");
+      window.scrollTo({top:0, behavior:"smooth"});
+      $("loadFeedback").textContent = "";
+      toast("共有セット「" + decoded.title + "」を読み込みました");
+    }catch(e){
+      $("loadFeedback").textContent = "読み込めませんでした。リンクが途中で切れていないか確認してください。";
+    }
+  });
+
+  // ---------- init ----------
+  var urlPayload = getUrlPayload();
+  var sharedLoaded = false, sharedFailed = false;
+  if(urlPayload){
+    try{ sets.shared = decodePayload(urlPayload); currentSetId = "shared"; sharedLoaded = true; }
+    catch(e){ sharedFailed = true; }
+  }
+  renderSetOptions();
+  if(sharedLoaded) $("setSelect").value = "shared";
+  startGame(true);
+  syncShareTitle();
+  if(sharedLoaded) toast("共有リンクからセット「" + set().title + "」を読み込みました");
+  else if(sharedFailed) toast("共有リンクを読み込めませんでした。リンクが切れている可能性があります");
+})();
+</script>
+</body>
+</html>
