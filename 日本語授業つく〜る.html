@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本語授業つく〜る｜日本語コミュニケーション・ゲームデザイナー</title>
+  <!-- PowerPoint生成ライブラリ (PptxGenJS) -->
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --game-a: #0f766e; /* Guess Who: ティール */
+      --game-a-bg: #f0fdfa;
+      --game-b: #b45309; /* Go Fish: アンバー */
+      --game-b-bg: #fffbeb;
+      --game-c: #4338ca; /* 20 Questions: インディゴ */
+      --game-c-bg: #eef2ff;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* カード共通 */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* API設定セクション */
+    .api-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .api-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .api-input-row input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .help-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .help-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .help-panel.open {
+      display: block;
+    }
+
+    .help-panel ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .help-panel li {
+      margin-bottom: 4px;
+    }
+
+    /* フォームレイアウト */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* レベル選択カード */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .level-option {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+    }
+
+    .level-option:hover {
+      border-color: #93c5fd;
+    }
+
+    .level-option.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .level-option input {
+      display: none;
+    }
+
+    .level-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .level-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 表現チップ（複数選択） */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: #f1f5f9;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ボタン群 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-sample {
+      background: #0f766e;
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-sample:hover {
+      background: #115e59;
+    }
+
+    .btn-pptx {
+      background: #c2410c;
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+    }
+
+    .btn-pptx:hover {
+      background: #9a3412;
+    }
+
+    /* ローディング・エラー表示 */
+    .status-box {
+      display: none;
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .status-loading {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 4px solid #bfdbfe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-error {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    .status-error h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    /* 結果表示エリア */
+    #resultSection {
+      display: none;
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* タブ */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 8px 8px 0 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tab-btn.active[data-tab="gameA"] {
+      background: var(--game-a);
+      color: #fff;
+    }
+
+    .tab-btn.active[data-tab="gameB"] {
+      background: var(--game-b);
+      color: #fff;
+    }
+
+    .tab-btn.active[data-tab="gameC"] {
+      background: var(--game-c);
+      color: #fff;
+    }
+
+    .tab-btn.active[data-tab="slides"] {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* 指導案カードスタイル */
+    .plan-header {
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .plan-a .plan-header { background: var(--game-a-bg); border-left: 6px solid var(--game-a); }
+    .plan-b .plan-header { background: var(--game-b-bg); border-left: 6px solid var(--game-b); }
+    .plan-c .plan-header { background: var(--game-c-bg); border-left: 6px solid var(--game-c); }
+
+    .plan-type-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      color: #fff;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .plan-a .plan-type-tag { background: var(--game-a); }
+    .plan-b .plan-type-tag { background: var(--game-b); }
+    .plan-c .plan-type-tag { background: var(--game-c); }
+
+    .plan-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .info-box h4 {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .detail-block {
+      margin-bottom: 20px;
+    }
+
+    .detail-block h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .detail-block ul, .detail-block ol {
+      padding-left: 22px;
+    }
+
+    .detail-block li {
+      margin-bottom: 6px;
+    }
+
+    .dialogue-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+    }
+
+    /* SLA解説ボックス */
+    .sla-box {
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 28px;
+    }
+
+    .sla-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sla-point {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .sla-point-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* スライドプレビュー (16:9) */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .slides-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slide-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slide-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .slide-16-9 {
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+    }
+
+    .slide-theme-a .slide-top-bar { background: var(--game-a); }
+    .slide-theme-b .slide-top-bar { background: var(--game-b); }
+    .slide-theme-c .slide-top-bar { background: var(--game-c); }
+
+    .slide-header-area {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 4px;
+    }
+
+    .slide-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-theme-a .slide-kicker { color: var(--game-a); }
+    .slide-theme-b .slide-kicker { color: var(--game-b); }
+    .slide-theme-c .slide-kicker { color: var(--game-c); }
+
+    .slide-main-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .slide-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .slide-card-box {
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-card-box strong {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+      color: #334155;
+    }
+
+    .slide-card-box p, .slide-card-box ul {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    .slide-card-box ul {
+      padding-left: 14px;
+    }
+
+    .slide-footer {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* 印刷用スタイル（指導案をPDF保存・印刷しやすくする） */
+    @media print {
+      header, #inputSection, .result-toolbar, .tabs, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #resultSection {
+        display: block !important;
+      }
+      .tab-content {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>日本語授業つく〜る</h1>
+  <p>生活場面・学習者レベル・目標表現から、Guess Who? / Go Fish / 20 Questions を応用した実践的言語活動と授業用スライド（.pptx）を自動設計します</p>
+</header>
+
+<div class="container">
+
+  <!-- 入力セクション -->
+  <div id="inputSection">
+
+    <!-- APIキー設定（任意） -->
+    <div class="card">
+      <div class="card-header">
+        <span class="step-badge" style="background:#475569;">初期設定</span>
+        <h2 class="card-title">Google Gemini APIキーの設定（サンプル動作も可能）</h2>
+      </div>
+      <div class="api-box">
+        <p style="font-size:0.9rem;">
+          オリジナルの活動をAI生成するには、ご自身の <strong>Google Gemini APIキー</strong>（無料枠あり）を入力してください。<br>
+          ※セキュリティのため、入力されたキーは<strong>ブラウザのメモリ内でのみ一時使用し、端末やサーバーには一切保存されません</strong>（ページを再読み込みすると消去されます）。
+        </p>
+        <div class="api-input-row">
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy... で始まるGemini APIキーを入力" autocomplete="off">
+          <button type="button" class="btn btn-sample" id="loadSampleBtn">APIキーなしでサンプルを表示</button>
+        </div>
+        <button type="button" class="help-toggle" id="toggleApiHelp">▶ Gemini APIキーの無料取得方法を見る</button>
+        <div class="help-panel" id="apiHelpPanel">
+          <strong>Google AI Studio での無料APIキー取得手順（約1分）：</strong>
+          <ol>
+            <li>Googleアカウントにログインした状態で、<a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio (API Keys)</a> にアクセスします。</li>
+            <li>「APIキーを作成（Create API key）」ボタンをクリックします。</li>
+            <li>表示された文字列（<code>AIza...</code>）をコピーし、上の入力欄に貼り付けてください。</li>
+          </ol>
+          <p style="margin-top:6px; color:#64748b;">※無料枠（Gemini 2.5 Flash）では、1分あたりのリクエスト回数に制限がありますが、通常の授業準備であれば無料で十分にご利用いただけます。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: 場面・状況の設定 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="step-badge">STEP 1</span>
+        <h2 class="card-title">場面・状況の設定</h2>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="sceneSelect">1. 基本となる生活・社会場面を選択してください</label>
+        <select id="sceneSelect">
+          <optgroup label="【生活・地域】">
+            <option value="市役所での手続き">市役所での手続き</option>
+            <option value="病院・薬局での相談">病院・薬局での相談</option>
+            <option value="不動産会社・管理会社とのやり取り" selected>不動産会社・管理会社とのやり取り</option>
+            <option value="近所の人との交流">近所の人との交流</option>
+            <option value="交通機関での問い合わせ">交通機関での問い合わせ</option>
+            <option value="買い物・返品・交換">買い物・返品・交換</option>
+            <option value="トラブルや苦情への対応">トラブルや苦情への対応</option>
+          </optgroup>
+          <optgroup label="【学校・教育】">
+            <option value="学校での面談">学校での面談</option>
+            <option value="教師への相談">教師への相談</option>
+            <option value="保護者同士の交流">保護者同士の交流</option>
+            <option value="進路や進学についての相談">進路や進学についての相談</option>
+          </optgroup>
+          <optgroup label="【職場・社会】">
+            <option value="職場での依頼・報告・相談">職場での依頼・報告・相談</option>
+            <option value="会議での意見交換">会議での意見交換</option>
+            <option value="仕事の条件交渉">仕事の条件交渉</option>
+            <option value="上司や同僚との調整">上司や同僚との調整</option>
+            <option value="アルバイトの面接">アルバイトの面接</option>
+          </optgroup>
+          <optgroup label="【その他】">
+            <option value="その他（自由記述で設定）">その他（自由記述で設定）</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label" for="sceneDetail">2. 具体的な状況・登場人物・目的（自由記述・任意）</label>
+        <p class="field-hint">例：「アパートのエアコンが故障した。入居者と管理会社の担当者が、修理の日程や費用負担についてやり取りする。」</p>
+        <textarea id="sceneDetail" rows="3" placeholder="具体的なシチュエーションや登場人物の関係性などを記入すると、より現場に即した活動が生成されます。"></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 2: 学習者のレベル -->
+    <div class="card">
+      <div class="card-header">
+        <span class="step-badge">STEP 2</span>
+        <h2 class="card-title">学習者のレベルとタスクの複雑さ</h2>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">対象となる学習者のレベルを選択してください</label>
+        <div class="level-grid" id="levelGrid">
+          <label class="level-option">
+            <input type="radio" name="level" value="初級">
+            <span class="level-title">初級（N5〜N4相当）</span>
+            <span class="level-desc">基本的な定型表現・明確な情報伝達・1対1のシンプルな目的達成</span>
+          </label>
+          <label class="level-option active">
+            <input type="radio" name="level" value="中級" checked>
+            <span class="level-title">中級（N3〜N2相当）</span>
+            <span class="level-desc">理由説明・条件のすり合わせ・丁寧な依頼や確認を含むやり取り</span>
+          </label>
+          <label class="level-option">
+            <input type="radio" name="level" value="上級">
+            <span class="level-title">上級（N1相当以上）</span>
+            <span class="level-desc">待遇表現の使い分け・含意の推測・利害対立の調整・合意形成</span>
+          </label>
+          <label class="level-option">
+            <input type="radio" name="level" value="自由記述">
+            <span class="level-title">レベルを自由記述</span>
+            <span class="level-desc">クラスの実態（例：ビジネス日本語学習者、技能実習生など）を自由指定</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group" id="customLevelGroup" style="display:none; margin-bottom:0;">
+        <label class="field-label" for="customLevelInput">学習者レベル・クラス背景の詳細</label>
+        <input type="text" id="customLevelInput" placeholder="例：日本企業で働く中上級エンジニア。敬語は理解しているが、角を立てずに断る表現が苦手。">
+      </div>
+    </div>
+
+    <!-- STEP 3: 身につけさせたい表現 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="step-badge">STEP 3</span>
+        <h2 class="card-title">身につけさせたい言語機能・表現</h2>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">1. 重点的に使わせたい言語機能（複数選択可）</label>
+        <div class="chip-grid" id="functionChips">
+          <span class="chip selected" data-val="質問する">質問する</span>
+          <span class="chip selected" data-val="依頼する">依頼する</span>
+          <span class="chip" data-val="許可を求める">許可を求める</span>
+          <span class="chip" data-val="断る">断る</span>
+          <span class="chip" data-val="提案する">提案する</span>
+          <span class="chip" data-val="意見を述べる">意見を述べる</span>
+          <span class="chip" data-val="理由を説明する">理由を説明する</span>
+          <span class="chip" data-val="状況を報告する">状況を報告する</span>
+          <span class="chip selected" data-val="相手の発言を確認する">相手の発言を確認する</span>
+          <span class="chip" data-val="言い換える">言い換える</span>
+          <span class="chip" data-val="謝罪する">謝罪する</span>
+          <span class="chip" data-val="交渉する">交渉する</span>
+          <span class="chip" data-val="意見の相違を調整する">意見の相違を調整する</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="field-label" for="targetExpressions">2. 具体的なターゲット表現・文型（自由記述）</label>
+        <p class="field-hint">活動の中で学習者に自然と使わせたい文型やフレーズを入力してください（複数ある場合は改行または読点で区切ってください）。</p>
+        <textarea id="targetExpressions" rows="3" placeholder="例：&#10;〜ていただけないでしょうか&#10;〜ということでよろしいでしょうか&#10;必ずしも〜とは限らない&#10;〜という点については理解できますが"></textarea>
+      </div>
+    </div>
+
+    <!-- 生成ボタン -->
+    <button type="button" class="btn btn-primary" id="generateAllBtn">
+      ✨ 3種類の言語活動を生成する（Guess Who? / Go Fish / 20 Questions）
+    </button>
+
+  </div>
+
+  <!-- ステータス表示エリア -->
+  <div id="loadingBox" class="status-box status-loading">
+    <div class="spinner"></div>
+    <p id="loadingText" style="font-weight:700; font-size:1.05rem;">Gemini AIが3種類の言語活動とSLA解説・スライドを設計しています...</p>
+    <p style="font-size:0.85rem; margin-top:4px;">※指導案14項目とスライド構成を丁寧に生成するため、20〜40秒ほどかかる場合があります。</p>
+  </div>
+
+  <div id="errorBox" class="status-box status-error">
+    <h4 id="errorTitle">エラーが発生しました</h4>
+    <p id="errorMessage"></p>
+  </div>
+
+  <!-- 生成結果エリア -->
+  <div id="resultSection">
+
+    <div class="result-toolbar no-print">
+      <div>
+        <span id="resultBadge" style="font-size:0.82rem; font-weight:700; background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:4px;">生成完了</span>
+        <span id="resultSummaryText" style="font-size:0.9rem; font-weight:700; margin-left:8px;"></span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-pptx" id="downloadPptxBtn">📊 スライド一式をダウンロード (.pptx)</button>
+        <button type="button" class="btn btn-secondary" id="printBtn">🖨️ 指導案を印刷 / PDF保存</button>
+        <button type="button" class="btn btn-secondary" id="backToEditBtn">✏️ 条件を変更して再生成</button>
+      </div>
+    </div>
+
+    <!-- タブ切り替え -->
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" data-tab="gameA">A. Guess Who? 型（推理・情報収集）</button>
+      <button type="button" class="tab-btn" data-tab="gameB">B. Go Fish 型（情報交換・交渉）</button>
+      <button type="button" class="tab-btn" data-tab="gameC">C. 20 Questions 型（質問の深化・推理）</button>
+      <button type="button" class="tab-btn" data-tab="slides">📑 授業用スライドプレビュー（全6枚）</button>
+    </div>
+
+    <!-- 各タブの中身 -->
+    <div id="tab-gameA" class="tab-content active"></div>
+    <div id="tab-gameB" class="tab-content"></div>
+    <div id="tab-gameC" class="tab-content"></div>
+    <div id="tab-slides" class="tab-content">
+      <div class="card">
+        <div class="card-header" style="justify-content:space-between; flex-wrap:wrap;">
+          <div>
+            <h3 class="card-title">授業提示用スライドプレビュー（16:9 / 3活動×2枚＝全6枚）</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">オンライン授業の画面共有や教室での提示にそのまま使えるレイアウトです。右上のボタンからPowerPointファイル（.pptx）として保存できます。</p>
+          </div>
+          <button type="button" class="btn btn-pptx" id="downloadPptxBtn2">📊 .pptx をダウンロード</button>
+        </div>
+        <div class="slides-grid" id="slidesPreviewContainer"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast" class="toast">コピーしました</div>
+
+<script>
+// ==========================================
+// 状態管理（APIキーはメモリ変数のみに保持し保存しない）
+// ==========================================
+let currentGeneratedData = null;
+
+// ==========================================
+// UIイベント設定
+// ==========================================
+document.getElementById('toggleApiHelp').addEventListener('click', function() {
+  const panel = document.getElementById('apiHelpPanel');
+  panel.classList.toggle('open');
+  this.textContent = panel.classList.contains('open')
+    ? '▼ Gemini APIキーの無料取得方法を閉じる'
+    : '▶ Gemini APIキーの無料取得方法を見る';
+});
+
+// レベル選択ラジオボタンの見た目制御
+document.querySelectorAll('.level-option').forEach(option => {
+  option.addEventListener('click', () => {
+    document.querySelectorAll('.level-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+    const radio = option.querySelector('input[type="radio"]');
+    radio.checked = true;
+    document.getElementById('customLevelGroup').style.display = (radio.value === '自由記述') ? 'block' : 'none';
+  });
+});
+
+// 表現チップのトグル
+document.querySelectorAll('#functionChips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    chip.classList.toggle('selected');
+  });
+});
+
+// タブ切り替え
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// 印刷ボタン
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+// 条件変更ボタン
+document.getElementById('backToEditBtn').addEventListener('click', () => {
+  document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth' });
+});
+
+// PPTXダウンロードボタン
+document.getElementById('downloadPptxBtn').addEventListener('click', () => exportToPptx(currentGeneratedData));
+document.getElementById('downloadPptxBtn2').addEventListener('click', () => exportToPptx(currentGeneratedData));
+
+// トースト表示
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+// 入力値の収集
+function getFormInputs() {
+  const scene = document.getElementById('sceneSelect').value;
+  const sceneDetail = document.getElementById('sceneDetail').value.trim();
+  const levelRadio = document.querySelector('input[name="level"]:checked').value;
+  const customLevel = document.getElementById('customLevelInput').value.trim();
+  const level = (levelRadio === '自由記述' && customLevel) ? customLevel : levelRadio;
+
+  const functions = Array.from(document.querySelectorAll('#functionChips .chip.selected'))
+    .map(c => c.dataset.val);
+  const targetExpressions = document.getElementById('targetExpressions').value.trim();
+
+  return { scene, sceneDetail, level, functions, targetExpressions };
+}
+
+// ==========================================
+// Gemini API 通信処理（最新公式仕様 gemini-2.5-flash + JSON Schema）
+// ==========================================
+async function callGeminiAPI(promptText, apiKey) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: promptText }] }],
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: "application/json"
+      }
+    })
+  });
+
+  if (!response.ok) {
+    let errDetail = '';
+    try {
+      const errJson = await response.json();
+      errDetail = errJson.error?.message || '';
+    } catch (_) {}
+
+    if (response.status === 400 && (errDetail.includes('API key') || errDetail.includes('API_KEY'))) {
+      throw { type: 'APIキー不正', message: '入力されたGemini APIキーが無効です。前後に余分なスペースが入っていないか、Google AI Studioで有効なキーか確認してください。' };
+    } else if (response.status === 403) {
+      throw { type: 'アクセス権限エラー', message: 'APIキーの権限が不足しているか、お住まいの地域・プロジェクトでGemini APIが有効化されていません。' };
+    } else if (response.status === 429) {
+      throw { type: '利用上限（レート制限）超過', message: 'Gemini APIの無料枠における1分あたりのリクエスト上限に達しました。1分ほど待ってから再度お試しください。' };
+    } else if (response.status >= 500) {
+      throw { type: 'Googleサーバー側の一時エラー', message: 'GoogleのAPIサーバーが一時的に混雑しています。少し時間をおいて再試行してください。' };
+    } else {
+      throw { type: `通信エラー (HTTP ${response.status})`, message: errDetail || 'APIとの通信に失敗しました。インターネット接続を確認してください。' };
+    }
+  }
+
+  const data = await response.json();
+  const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawText) {
+    throw { type: '応答解析エラー', message: 'AIから有効なテキストが返されませんでした。条件を少し変えて再試行してください。' };
+  }
+
+  try {
+    return JSON.parse(rawText);
+  } catch (e) {
+    throw { type: 'データ形式エラー', message: '生成データの解析に失敗しました。もう一度生成ボタンを押してください。' };
+  }
+}
+
+// ==========================================
+// プロンプト構築（1活動分 or 3活動一括）
+// ==========================================
+function buildPrompt(inputs, targetGameKey = null) {
+  const gameSpec = {
+    gameA: "A. Guess Who? 型（質問を重ねて、相手が持つ情報や意図、条件、状況などを推理・特定する活動。単なる人物当てにせず、設定された場面の課題解決に直結させること）",
+    gameB: "B. Go Fish 型（複数の参加者・グループ間で情報や条件、リソースを要求・交換しながら、必要な条件を揃えたり合意を形成したりする交渉型活動）",
+    gameC: "C. 20 Questions 型（限られた質問回数の中で、質問の質や切り口を工夫しながら、問題の原因・相手の真意・適切な対応策を絞り込む推理活動。中上級では質問の仕方で得られる情報量が変化する設計にする）"
+  };
+
+  const targetInstruction = targetGameKey
+    ? `今回は「${gameSpec[targetGameKey]}」の1種類のみを生成し、JSONのトップレベルに "${targetGameKey}" キーだけを含めて出力してください。`
+    : `以下の3種類の活動をすべて生成し、JSONのトップレベルに "gameA", "gameB", "gameC" の3つのキーを含めて出力してください。\n- ${gameSpec.gameA}\n- ${gameSpec.gameB}\n- ${gameSpec.gameC}`;
+
+  return `あなたは日本語教育、第二言語習得（SLA）、応用言語学に精通した実践的な教材開発者です。
+以下の授業条件に基づき、現職の日本語教師がそのまま教室やオンライン授業で実施できる具体的な言語活動案と、SLA理論に基づく教師向け解説、授業用スライドデータを設計してください。
+
+【授業条件】
+- 場面・状況：${inputs.scene}
+- 具体的な状況詳細：${inputs.sceneDetail || '（指定なし：場面に即したリアルな生活・社会状況を設定すること）'}
+- 学習者レベル：${inputs.level}
+- 重点言語機能：${inputs.functions.length > 0 ? inputs.functions.join('、') : '状況に応じた適切なやり取り'}
+- ターゲット表現・文型：${inputs.targetExpressions || '（指定なし：レベルと場面に最も自然な実用表現を設定すること）'}
+
+【設計上の厳守事項】
+1. 機械的なパターンプラクティスではなく、「ゲームに勝つ・課題を解決する・合意を作る」というコミュニケーション上の必然性から、ターゲット表現の自然な反復使用が生まれるルールにすること。
+2. 学習者レベルが「上級」または高度な背景を含む場合は、単なる語彙難化ではなく、待遇表現（敬語・ポライトネス）の調整、暗示・含意の推測、利害が対立する関係者間の交渉、誤解の修復、正解が一つではない合意形成タスクを組み込むこと。
+3. 準備物（役割カード、情報シート、条件リストなど）は「何枚用意し、何が書かれているか」まで具体的に記述すること。
+4. SLA解説では、理論的な観点（例：相互行為と意味交渉、定形表現・チャンクの習得、アウトプット仮説、発話の想起、文脈に応じた表現選択など）の中からその活動に最も関連する2〜3点のみを選び、平易な日本語で解説すること。また、「〜によって習得が保証される」といった科学的断定は避け、「〜という学習プロセスが促されることが期待できます」のように理論的期待と実証を区別した慎重な表現を用いること。
+5. スライド用データは16:9のスライドに収まるよう、簡潔で視認性の高い箇条書き・短文にすること。
+
+${targetInstruction}
+
+【出力JSONスキーマ（厳密にこのキー構造で出力すること）】
+{
+  "gameA": {
+    "activityName": "活動名（キャッチーかつ内容が分かる日本語タイトル）",
+    "purpose": "活動の目的（言語面・コミュニケーション面の両方）",
+    "targetLevel": "対象レベルと想定学習者像",
+    "scene": "想定する具体的な学習場面と登場人物の設定",
+    "targetExpressions": ["ターゲット表現1", "ターゲット表現2", "ターゲット表現3"],
+    "materials": ["準備物1（具体的な記載内容の例も含む）", "準備物2"],
+    "groupSetup": "学習者の人数・ペア/グループ構成",
+    "steps": ["手順1：導入・モデル提示", "手順2：役割配布と確認", "手順3：活動本編", "手順4：振り返り"],
+    "teacherFacilitation": "教師の進行方法・机間指導での支援・フィードバックのコツ",
+    "sampleDialogue": "学習者が実際に使う自然な会話例（AとBの6〜10往復程度のリアルなやり取り）",
+    "winCondition": "ゲームの勝敗・得点・達成条件",
+    "repetitionMechanism": "なぜ同じ表現や構文の自然な反復練習が生まれるのか（心理的・ルール的仕掛け）",
+    "advancedVariation": "活動を難しくする応用ルール（時間制限、制約条件の追加、立場逆転など）",
+    "assessmentMethod": "学習成果を確認・評価する方法（教師の観察ポイントや自己評価）",
+    "slaCommentary": [
+      {
+        "perspective": "関連するSLA・応用言語学の観点名",
+        "explanation": "なぜこの活動でその学習効果が期待できるのかの平易な解説（断定を避けた表現）"
+      }
+    ],
+    "slides": {
+      "slide1": {
+        "title": "スライド1タイトル（活動名）",
+        "purpose": "活動のゴール（1〜2行）",
+        "rules": ["簡潔なルール1", "簡潔なルール2", "簡潔なルール3"],
+        "expressions": ["使う表現1", "使う表現2", "使う表現3"],
+        "example": "すぐ試せる発話モデル例（2〜3行）"
+      },
+      "slide2": {
+        "title": "スライド2タイトル（SLAの視点と授業のポイント）",
+        "whyRepetition": "反復が生まれる仕組み（簡潔に2〜3行）",
+        "learningMechanism": ["学習を支える認知・相互行為の仕組み1", "仕組み2"],
+        "teacherTips": ["教師が意識したい支援ポイント1", "ポイント2"],
+        "applicationExamples": ["別の場面・文型への応用例1", "応用例2"]
+      }
+    }
+  }
+}`;
+}
+
+// ==========================================
+// 3活動一括生成ハンドラ
+// ==========================================
+document.getElementById('generateAllBtn').addEventListener('click', async () => {
+  const apiKey = document.getElementById('apiKeyInput').value.trim();
+  if (!apiKey) {
+    showError('APIキーが未入力です', 'AIで新規生成するにはGoogle Gemini APIキーを入力してください。APIキーをお持ちでない場合は、「APIキーなしでサンプルを表示」ボタンから動作確認ができます。');
+    return;
+  }
+
+  const inputs = getFormInputs();
+  setLoading(true, 'Gemini AIが3種類の言語活動（Guess Who? / Go Fish / 20 Questions）を設計しています...');
+  hideError();
+
+  try {
+    const prompt = buildPrompt(inputs, null);
+    const result = await callGeminiAPI(prompt, apiKey);
+    if (!result.gameA || !result.gameB || !result.gameC) {
+      throw { type: 'データ不完全エラー', message: '一部の活動データが正しく生成されませんでした。もう一度お試しください。' };
+    }
+    currentGeneratedData = {
+      meta: inputs,
+      isSample: false,
+      ...result
+    };
+    renderAllResults(currentGeneratedData);
+    showToast('3種類の言語活動とスライドを生成しました');
+  } catch (err) {
+    showError(err.type || 'エラーが発生しました', err.message || String(err));
+  } finally {
+    setLoading(false);
+  }
+});
+
+// ==========================================
+// 個別活動の再生成ハンドラ
+// ==========================================
+async function regenerateSingleGame(gameKey) {
+  const apiKey = document.getElementById('apiKeyInput').value.trim();
+  if (!apiKey) {
+    showError('APIキーが必要です', '個別再生成を行うには、上部の入力欄にGemini APIキーを入力してください。');
+    document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  const inputs = getFormInputs();
+  const labels = { gameA: 'A. Guess Who? 型', gameB: 'B. Go Fish 型', gameC: 'C. 20 Questions 型' };
+  setLoading(true, `${labels[gameKey]} の活動案を新しいアイデアで再生成しています...`);
+  hideError();
+
+  try {
+    const prompt = buildPrompt(inputs, gameKey);
+    const result = await callGeminiAPI(prompt, apiKey);
+    if (!result[gameKey]) {
+      throw { type: '再生成エラー', message: '活動データの取得に失敗しました。再度お試しください。' };
+    }
+    currentGeneratedData[gameKey] = result[gameKey];
+    currentGeneratedData.meta = inputs;
+    currentGeneratedData.isSample = false;
+    renderAllResults(currentGeneratedData);
+    showToast(`${labels[gameKey]} を再生成しました`);
+  } catch (err) {
+    showError(err.type || '再生成エラー', err.message || String(err));
+  } finally {
+    setLoading(false);
+  }
+}
+
+function setLoading(isLoading, text = '') {
+  const box = document.getElementById('loadingBox');
+  const btn = document.getElementById('generateAllBtn');
+  if (isLoading) {
+    document.getElementById('loadingText').textContent = text;
+    box.style.display = 'block';
+    btn.disabled = true;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    box.style.display = 'none';
+    btn.disabled = false;
+  }
+}
+
+function showError(title, msg) {
+  const box = document.getElementById('errorBox');
+  document.getElementById('errorTitle').textContent = '⚠️ ' + title;
+  document.getElementById('errorMessage').textContent = msg;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function hideError() {
+  document.getElementById('errorBox').style.display = 'none';
+}
+
+// ==========================================
+// 画面描画処理
+// ==========================================
+function renderAllResults(data) {
+  const section = document.getElementById('resultSection');
+  section.style.display = 'block';
+
+  document.getElementById('resultBadge').textContent = data.isSample ? 'サンプルデータ表示中' : 'AI生成完了';
+  document.getElementById('resultSummaryText').textContent = `場面：${data.meta.scene} ／ レベル：${data.meta.level}`;
+
+  renderSingleGameTab('gameA', 'A. Guess Who? 型（質問による推理・特定）', 'plan-a', data.gameA);
+  renderSingleGameTab('gameB', 'B. Go Fish 型（条件交換・合意形成）', 'plan-b', data.gameB);
+  renderSingleGameTab('gameC', 'C. 20 Questions 型（質問の深化・原因推理）', 'plan-c', data.gameC);
+  renderSlidesPreview(data);
+
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderSingleGameTab(gameKey, typeLabel, themeClass, game) {
+  const container = document.getElementById('tab-' + gameKey);
+
+  const exprList = (game.targetExpressions || []).map(e => `<li><strong>${escapeHtml(e)}</strong></li>`).join('');
+  const matList = (game.materials || []).map(m => `<li>${escapeHtml(m)}</li>`).join('');
+  const stepList = (game.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+  const slaList = (game.slaCommentary || []).map(item => `
+    <div class="sla-point">
+      <div class="sla-point-title">◆ ${escapeHtml(item.perspective)}</div>
+      <p style="font-size:0.93rem;">${escapeHtml(item.explanation)}</p>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="card ${themeClass}">
+      <div class="plan-header">
+        <div>
+          <span class="plan-type-tag">${escapeHtml(typeLabel)}</span>
+          <h3 class="plan-title">${escapeHtml(game.activityName)}</h3>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="copyGameText('${gameKey}')">📋 テキストをコピー</button>
+          <button type="button" class="btn btn-secondary" onclick="regenerateSingleGame('${gameKey}')">🔄 この活動だけ再生成</button>
+        </div>
+      </div>
+
+      <div class="plan-grid">
+        <div class="info-box">
+          <h4>2. 活動の目的</h4>
+          <p>${escapeHtml(game.purpose)}</p>
+        </div>
+        <div class="info-box">
+          <h4>3. 対象レベル</h4>
+          <p>${escapeHtml(game.targetLevel)}</p>
+        </div>
+        <div class="info-box">
+          <h4>4. 想定する学習場面</h4>
+          <p>${escapeHtml(game.scene)}</p>
+        </div>
+        <div class="info-box">
+          <h4>7. 学習者の人数・グループ構成</h4>
+          <p>${escapeHtml(game.groupSetup)}</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h4>5. 身につけさせたい表現</h4>
+        <ul>${exprList}</ul>
+      </div>
+
+      <div class="detail-block">
+        <h4>6. 準備物（配布カード・シートの内容）</h4>
+        <ul>${matList}</ul>
+      </div>
+
+      <div class="detail-block">
+        <h4>8. 活動の具体的な手順</h4>
+        <ol>${stepList}</ol>
+      </div>
+
+      <div class="detail-block">
+        <h4>9. 教師の進行方法・支援のポイント</h4>
+        <p>${escapeHtml(game.teacherFacilitation)}</p>
+      </div>
+
+      <div class="detail-block">
+        <h4>10. 学習者が実際に使う会話例</h4>
+        <div class="dialogue-box">${escapeHtml(game.sampleDialogue)}</div>
+      </div>
+
+      <div class="plan-grid">
+        <div class="info-box">
+          <h4>11. ゲームの勝敗・得点・達成条件</h4>
+          <p>${escapeHtml(game.winCondition)}</p>
+        </div>
+        <div class="info-box">
+          <h4>12. 反復練習が自然に生まれる仕組み</h4>
+          <p>${escapeHtml(game.repetitionMechanism)}</p>
+        </div>
+        <div class="info-box">
+          <h4>13. 活動を難しくする応用ルール</h4>
+          <p>${escapeHtml(game.advancedVariation)}</p>
+        </div>
+        <div class="info-box">
+          <h4>14. 学習成果を確認する方法</h4>
+          <p>${escapeHtml(game.assessmentMethod)}</p>
+        </div>
+      </div>
+
+      <div class="sla-box">
+        <h3>📚 教師向けSLA（第二言語習得）理論解説</h3>
+        ${slaList}
+      </div>
+    </div>
+  `;
+}
+
+// テキストコピー機能
+function copyGameText(gameKey) {
+  const g = currentGeneratedData[gameKey];
+  if (!g) return;
+
+  const text = [
+    `【活動名】${g.activityName}`,
+    `【目的】${g.purpose}`,
+    `【対象レベル】${g.targetLevel}`,
+    `【想定場面】${g.scene}`,
+    `【身につけさせたい表現】\n${(g.targetExpressions || []).map(x => '・' + x).join('\n')}`,
+    `【準備物】\n${(g.materials || []).map(x => '・' + x).join('\n')}`,
+    `【人数・グループ構成】${g.groupSetup}`,
+    `【活動の具体的な手順】\n${(g.steps || []).map((x, i) => `${i + 1}. ${x}`).join('\n')}`,
+    `【教師の進行方法】${g.teacherFacilitation}`,
+    `【会話例】\n${g.sampleDialogue}`,
+    `【勝敗・達成条件】${g.winCondition}`,
+    `【反復練習が生まれる仕組み】${g.repetitionMechanism}`,
+    `【応用ルール】${g.advancedVariation}`,
+    `【学習成果の確認方法】${g.assessmentMethod}`,
+    `【SLA的な解説】\n${(g.slaCommentary || []).map(s => `■ ${s.perspective}\n${s.explanation}`).join('\n\n')}`
+  ].join('\n\n');
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('指導案テキストをクリップボードにコピーしました');
+  });
+}
+
+// ==========================================
+// スライドプレビュー描画（全6枚）
+// ==========================================
+function renderSlidesPreview(data) {
+  const container = document.getElementById('slidesPreviewContainer');
+  const games = [
+    { key: 'gameA', label: '活動A：Guess Who? 型', theme: 'slide-theme-a', data: data.gameA },
+    { key: 'gameB', label: '活動B：Go Fish 型', theme: 'slide-theme-b', data: data.gameB },
+    { key: 'gameC', label: '活動C：20 Questions 型', theme: 'slide-theme-c', data: data.gameC }
+  ];
+
+  let html = '';
+  games.forEach((g, idx) => {
+    const s1 = g.data.slides.slide1;
+    const s2 = g.data.slides.slide2;
+
+    // 1枚目：活動紹介
+    html += `
+      <div class="slide-wrapper">
+        <div class="slide-label">スライド ${idx * 2 + 1} / 6（${g.label} - 活動紹介）</div>
+        <div class="slide-16-9 ${g.theme}">
+          <div class="slide-top-bar"></div>
+          <div class="slide-header-area">
+            <div class="slide-kicker">${escapeHtml(g.label)} ｜ 活動紹介</div>
+            <div class="slide-main-title">${escapeHtml(s1.title)}</div>
+          </div>
+          <div class="slide-body-grid">
+            <div class="slide-card-box">
+              <strong>🎯 活動の目的・ゴール</strong>
+              <p>${escapeHtml(s1.purpose)}</p>
+              <strong style="margin-top:6px;">📋 ルール</strong>
+              <ul>${(s1.rules || []).map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+            </div>
+            <div class="slide-card-box">
+              <strong>💬 実際に使う表現</strong>
+              <ul>${(s1.expressions || []).map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+              <strong style="margin-top:6px;">🗣️ すぐ試せる発話例</strong>
+              <p style="background:#fff; padding:4px 6px; border-radius:4px; border:1px solid #cbd5e1; white-space:pre-wrap;">${escapeHtml(s1.example)}</p>
+            </div>
+          </div>
+          <div class="slide-footer">日本語授業つく〜る (${idx * 2 + 1}/6)</div>
+        </div>
+      </div>
+    `;
+
+    // 2枚目：SLA解説
+    html += `
+      <div class="slide-wrapper">
+        <div class="slide-label">スライド ${idx * 2 + 2} / 6（${g.label} - SLA解説）</div>
+        <div class="slide-16-9 ${g.theme}">
+          <div class="slide-top-bar"></div>
+          <div class="slide-header-area">
+            <div class="slide-kicker">${escapeHtml(g.label)} ｜ SLA的解説と授業デザイン</div>
+            <div class="slide-main-title">${escapeHtml(s2.title)}</div>
+          </div>
+          <div class="slide-body-grid">
+            <div class="slide-card-box">
+              <strong>🔁 反復練習が生まれる理由</strong>
+              <p>${escapeHtml(s2.whyRepetition)}</p>
+              <strong style="margin-top:6px;">🧠 学習を支える仕組み</strong>
+              <ul>${(s2.learningMechanism || []).map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
+            </div>
+            <div class="slide-card-box">
+              <strong>👩‍🏫 教師が意識したいポイント</strong>
+              <ul>${(s2.teacherTips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+              <strong style="margin-top:6px;">🔄 別の言語表現への応用例</strong>
+              <ul>${(s2.applicationExamples || []).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="slide-footer">日本語授業つく〜る (${idx * 2 + 2}/6)</div>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+// ==========================================
+// PowerPoint (.pptx) 生成・ダウンロード処理
+// ==========================================
+function exportToPptx(data) {
+  if (!data) return;
+  if (typeof PptxGenJS === 'undefined') {
+    showError('スライド生成ライブラリの読み込みエラー', 'PptxGenJSの読み込みに失敗しました。インターネット接続を確認してページを再読み込みしてください。');
+    return;
+  }
+
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_16x9';
+  pptx.author = '日本語授業つく〜る';
+  pptx.title = `${data.meta.scene} - 日本語言語活動スライド`;
+
+  // 日本語環境で文字化けしない標準フォントを指定
+  const JP_FONT = 'Yu Gothic';
+
+  const themes = [
+    { key: 'gameA', label: '活動A：Guess Who? 型', color: '0F766E', bgTint: 'F0FDFA', data: data.gameA },
+    { key: 'gameB', label: '活動B：Go Fish 型', color: 'B45309', bgTint: 'FFFBEB', data: data.gameB },
+    { key: 'gameC', label: '活動C：20 Questions 型', color: '4338CA', bgTint: 'EEF2FF', data: data.gameC }
+  ];
+
+  themes.forEach((t, idx) => {
+    const s1 = t.data.slides.slide1;
+    const s2 = t.data.slides.slide2;
+
+    // --- 1枚目：活動紹介 ---
+    const slide1 = pptx.addSlide();
+    slide1.background = { color: 'FFFFFF' };
+
+    // 上部カラーバー
+    slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: t.color } });
+
+    // キッカー & タイトル
+    slide1.addText(`${t.label} ｜ 活動紹介（レベル：${data.meta.level}）`, {
+      x: 0.5, y: 0.25, w: 9.0, h: 0.3,
+      fontSize: 12, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide1.addText(s1.title, {
+      x: 0.5, y: 0.55, w: 9.0, h: 0.55,
+      fontSize: 22, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide1.addShape(pptx.ShapeType.line, { x: 0.5, y: 1.15, w: 9.0, h: 0, line: { color: 'CBD5E1', width: 1.5 } });
+
+    // 左カラム：目的・ルール
+    slide1.addShape(pptx.ShapeType.roundRect, {
+      x: 0.5, y: 1.3, w: 4.35, h: 3.9,
+      fill: { color: t.bgTint }, line: { color: t.color, width: 1 }
+    });
+    slide1.addText('🎯 活動の目的', {
+      x: 0.7, y: 1.42, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide1.addText(s1.purpose, {
+      x: 0.7, y: 1.75, w: 3.95, h: 0.95,
+      fontSize: 13, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+    slide1.addText('📋 ルール・進め方', {
+      x: 0.7, y: 2.75, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide1.addText((s1.rules || []).map(r => `・${r}`).join('\n'), {
+      x: 0.7, y: 3.1, w: 3.95, h: 1.95,
+      fontSize: 13, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+
+    // 右カラム：使う表現・具体例
+    slide1.addShape(pptx.ShapeType.roundRect, {
+      x: 5.15, y: 1.3, w: 4.35, h: 3.9,
+      fill: { color: 'F8FAFC' }, line: { color: '94A3B8', width: 1 }
+    });
+    slide1.addText('💬 実際に使う表現', {
+      x: 5.35, y: 1.42, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide1.addText((s1.expressions || []).map(e => `・${e}`).join('\n'), {
+      x: 5.35, y: 1.75, w: 3.95, h: 1.35,
+      fontSize: 13.5, bold: true, color: t.color, fontFace: JP_FONT, valign: 'top'
+    });
+    slide1.addText('🗣️ すぐ試せる会話例', {
+      x: 5.35, y: 3.15, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide1.addShape(pptx.ShapeType.rect, {
+      x: 5.35, y: 3.5, w: 3.95, h: 1.5,
+      fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', width: 1 }
+    });
+    slide1.addText(s1.example, {
+      x: 5.45, y: 3.58, w: 3.75, h: 1.35,
+      fontSize: 12.5, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+
+    slide1.addText(`${idx * 2 + 1} / 6`, {
+      x: 8.5, y: 5.28, w: 1.0, h: 0.25,
+      fontSize: 10, color: '64748B', align: 'right', fontFace: JP_FONT
+    });
+
+    // --- 2枚目：SLA的な解説 ---
+    const slide2 = pptx.addSlide();
+    slide2.background = { color: 'FFFFFF' };
+
+    slide2.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: t.color } });
+
+    slide2.addText(`${t.label} ｜ 教師向けSLA解説と応用`, {
+      x: 0.5, y: 0.25, w: 9.0, h: 0.3,
+      fontSize: 12, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide2.addText(s2.title, {
+      x: 0.5, y: 0.55, w: 9.0, h: 0.55,
+      fontSize: 21, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide2.addShape(pptx.ShapeType.line, { x: 0.5, y: 1.15, w: 9.0, h: 0, line: { color: 'CBD5E1', width: 1.5 } });
+
+    // 左カラム：反復の理由・学習の仕組み
+    slide2.addShape(pptx.ShapeType.roundRect, {
+      x: 0.5, y: 1.3, w: 4.35, h: 3.9,
+      fill: { color: 'F8FAFC' }, line: { color: t.color, width: 1 }
+    });
+    slide2.addText('🔁 反復練習が生まれる理由', {
+      x: 0.7, y: 1.42, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide2.addText(s2.whyRepetition, {
+      x: 0.7, y: 1.75, w: 3.95, h: 1.15,
+      fontSize: 12.5, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+    slide2.addText('🧠 学習を支える理論的仕組み', {
+      x: 0.7, y: 2.95, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: t.color, fontFace: JP_FONT
+    });
+    slide2.addText((s2.learningMechanism || []).map(m => `・${m}`).join('\n'), {
+      x: 0.7, y: 3.3, w: 3.95, h: 1.75,
+      fontSize: 12.5, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+
+    // 右カラム：教師の意識ポイント・応用例
+    slide2.addShape(pptx.ShapeType.roundRect, {
+      x: 5.15, y: 1.3, w: 4.35, h: 3.9,
+      fill: { color: t.bgTint }, line: { color: '94A3B8', width: 1 }
+    });
+    slide2.addText('👩‍🏫 教師が意識したいポイント', {
+      x: 5.35, y: 1.42, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide2.addText((s2.teacherTips || []).map(tip => `・${tip}`).join('\n'), {
+      x: 5.35, y: 1.75, w: 3.95, h: 1.45,
+      fontSize: 12.5, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+    slide2.addText('🔄 別の言語表現・場面への応用例', {
+      x: 5.35, y: 3.25, w: 3.95, h: 0.32,
+      fontSize: 14, bold: true, color: '1E293B', fontFace: JP_FONT
+    });
+    slide2.addText((s2.applicationExamples || []).map(app => `・${app}`).join('\n'), {
+      x: 5.35, y: 3.6, w: 3.95, h: 1.45,
+      fontSize: 12.5, color: '1E293B', fontFace: JP_FONT, valign: 'top'
+    });
+
+    slide2.addText(`${idx * 2 + 2} / 6`, {
+      x: 8.5, y: 5.28, w: 1.0, h: 0.25,
+      fontSize: 10, color: '64748B', align: 'right', fontFace: JP_FONT
+    });
+  });
+
+  const safeSceneName = data.meta.scene.replace(/[\\/:*?"<>|]/g, '_');
+  pptx.writeFile({ fileName: `日本語授業つく〜る_${safeSceneName}.pptx` });
+  showToast('PowerPointファイル（.pptx）をダウンロードしました');
+}
+
+// ==========================================
+// APIキーなし動作確認用サンプルデータ（高品質実用版）
+// ==========================================
+document.getElementById('loadSampleBtn').addEventListener('click', () => {
+  currentGeneratedData = getSampleData();
+  renderAllResults(currentGeneratedData);
+  showToast('サンプルデータ（不動産会社とのやり取り・中級）を表示しました');
+});
+
+function getSampleData() {
+  return {
+    meta: {
+      scene: '不動産会社・管理会社とのやり取り',
+      sceneDetail: '入居中の部屋で設備の不具合や契約更新の相談が発生。入居者と管理会社担当者が条件を確認し合う。',
+      level: '中級',
+      functions: ['質問する', '依頼する', '相手の発言を確認する'],
+      targetExpressions: '〜ていただけないでしょうか / 〜ということでよろしいでしょうか'
+    },
+    isSample: true,
+    gameA: {
+      activityName: '管理会社の「対応可能プラン」を特定せよ！',
+      purpose: '管理会社側の担当者（役割カード保持者）が持つ「対応できる条件・できない条件」を、入居者役の学習者が丁寧な質問と内容確認を繰り返して正確に特定すること。',
+      targetLevel: '中級（N3〜N2相当：丁寧な依頼と相手の回答の言い換え・確認ができるレベル）',
+      scene: '賃貸アパートの設備トラブル（エアコン故障・水漏れ・騒音など）について、入居者が管理会社に電話または窓口で問い合わせている場面。',
+      targetExpressions: [
+        '〜ていただけないでしょうか（丁寧な依頼・打診）',
+        '〜ということでよろしいでしょうか（相手の回答内容の確認）',
+        '念のため確認ですが、〜（誤解を防ぐ前置き）'
+      ],
+      materials: [
+        '【管理会社側用】対応プランカードA〜F（全6種：各カードに「修理業者の手配可否」「費用負担の割合」「代替品の貸出可否」「対応可能曜日」の○×が記載されている）',
+        '【入居者側用】条件チェックシート（6つのプラン一覧表。質問しながら消去法で絞り込む）'
+      ],
+      groupSetup: '2人1組のペア活動（1人が管理会社役、もう1人が入居者役。1ラウンド終了後に役割とカードを交代）',
+      steps: [
+        '1. 導入（5分）：管理会社とのやり取りで「費用負担」や「日程」を曖昧にしたまま話を終えるトラブル例を提示し、確認表現の必要性を共有する。',
+        '2. 表現確認（5分）：「〜ていただけないでしょうか」と「〜ということでよろしいでしょうか」の接続とイントネーションを確認する。',
+        '3. カード配布（3分）：管理会社役に6種類のプランカードから1枚を秘密裏に渡し、入居者役に一覧表を配る。',
+        '4. ゲーム本編（12分）：入居者役は1つずつ条件を質問・依頼し、相手の返答を受けたら必ず「〜ということでよろしいでしょうか」と確認を入れる。管理会社役はカードの記載通りに答える。',
+        '5. 答え合わせ・役割交代（10分）：3〜4回の質問でプランを特定できたら正解。役割を交代して第2ラウンドを行う。'
+      ],
+      teacherFacilitation: '単なる一問一答（Yes/Noの連続）にならないよう、「相手の答えを自分の言葉でまとめて確認するステップ」を必須ルールとして強調します。机間指導では、依頼表現の接続（「来ていただけないでしょうか」「負担していただけないでしょうか」）をさりげなく支援してください。',
+      sampleDialogue: '入居者：すみません、エアコンが動かなくて困っているんですが、今日中に業者の方に来ていただけないでしょうか。\n管理会社：申し訳ありませんが、本日は業者の予約がいっぱいで、最短で明日の午前中になります。\n入居者：そうですか。では、明日の午前中にお願いできるということでよろしいでしょうか。\n管理会社：はい、10時から12時の間でお伺いします。\n入居者：ありがとうございます。ちなみに、今回の修理費用は管理会社側で負担していただけないでしょうか。\n管理会社：経年劣化による故障ですので、入居者様のご負担はありません。\n入居者：安心しました。費用はかからないということでよろしいでしょうか。',
+      winCondition: '入居者役は、5回以内の質問で管理会社が持つプラン番号（A〜F）を正確に言い当てればクリア。さらに、毎回「〜ということでよろしいでしょうか」で事実確認ができればボーナスポイント獲得。',
+      repetitionMechanism: '6つの候補プランは「1つだけ条件が違う」ように設計されているため、1回の質問では特定できません。消去法で絞り込む過程で、異なる動詞（「来て〜」「負担して〜」「貸し出して〜」）を伴う依頼表現と、事実確認の定型表現が意味のある文脈で何度も反復されます。',
+      advancedVariation: '【中上級向け応用】管理会社役に「実は条件付きでなら例外対応できる（例：午後なら今日でも行ける）」という隠しメモを与え、入居者側が食い下がって交渉すると条件を引き出せるルールを追加する。',
+      assessmentMethod: 'ペア活動中の発話を観察し、①依頼表現の適切な接続ができているか、②相手の返答をそのままオウム返しせず内容を要約して「〜ということでよろしいでしょうか」と確認できているかをルーブリックで評価する。',
+      slaCommentary: [
+        {
+          perspective: 'インフォメーション・ギャップと意味交渉（Interaction Hypothesis）',
+          explanation: '管理会社役だけが正解カードを持っているため、双方向に本物の情報格差（インフォメーション・ギャップ）が生まれます。誤解を解消しながらプランを特定する過程で、相手の発話を確認する「意味交渉」が自然に引き出され、言語習得が促されることが期待できます。'
+        },
+        {
+          perspective: '定形表現・チャンクの自動化',
+          explanation: '「〜ていただけないでしょうか」「〜ということでよろしいでしょうか」を1つのまとまり（チャンク）として異なる状況で繰り返し使用することで、発話時の認知的負荷が下がり、より流暢に産出できるようになることが理論的に期待されます。'
+        }
+      ],
+      slides: {
+        slide1: {
+          title: '管理会社の「対応可能プラン」を特定せよ！',
+          purpose: '質問と内容確認を繰り返し、管理会社が持っている「対応条件カード（A〜F）」を当てよう！',
+          rules: [
+            '管理会社役はカードを1枚引き、見せない',
+            '入居者役は条件を1つずつ依頼・質問する',
+            '答えを聞いたら必ず「〜ということでよろしいでしょうか」で確認する',
+            '5回以内の質問でプラン番号を特定できたらクリア！'
+          ],
+          expressions: [
+            '〜ていただけないでしょうか',
+            '〜ということでよろしいでしょうか',
+            '念のため確認ですが、〜'
+          ],
+          example: '入：今日中に業者の方に来ていただけないでしょうか。\n管：本日は難しく、明日の午前中になります。\n入：明日の午前中にお願いできるということでよろしいでしょうか。'
+        },
+        slide2: {
+          title: 'SLAの視点：なぜ確認表現が定着するのか？',
+          whyRepetition: '6つの候補は1項目ずつ条件が異なるため、1回の質問では特定できません。消去法で絞り込む必然性が、自然な反復を生みます。',
+          learningMechanism: [
+            '情報格差（インフォメーション・ギャップ）による主体的な発話',
+            '相手の返答を要約して確認する「意味交渉」の促進'
+          ],
+          teacherTips: [
+            '単なるYes/Noで終わらせず「確認フレーズ」の使用をルール化する',
+            '動詞のて形接続（「来て」「負担して」）を板書で視覚支援する'
+          ],
+          applicationExamples: [
+            '病院での予約変更・検査内容の確認',
+            '職場のシフト調整・業務引き継ぎの確認'
+          ]
+        }
+      }
+    },
+    gameB: {
+      activityName: '理想の物件条件マッチング交渉（Go Fish応用）',
+      purpose: '複数の不動産担当者（または入居希望者）と情報・条件カードを交換しながら、自分の担当顧客が求める「3つの必須条件」をすべて揃えて成約させること。',
+      targetLevel: '中級（N3〜N2相当：条件の提示、丁寧な依頼、理由を添えた断り・代替案の提示ができるレベル）',
+      scene: '引っ越しシーズンで物件が不足している不動産会社の店舗内。各社員が「顧客の希望条件」と「手持ちの物件情報カード」を持っており、同僚と情報を融通し合って成約を目指す。',
+      targetExpressions: [
+        'もしよろしければ、〜ていただけないでしょうか',
+        '〜という条件であれば、お譲りできます',
+        '申し訳ありませんが、そちらは〜ということでよろしいでしょうか'
+      ],
+      materials: [
+        '【ミッションカード】各プレイヤーに1枚配布（例：「駅徒歩10分以内」「ペット可」「礼金なし」の3条件を揃える）',
+        '【物件情報カード】全24枚（各カードに1つの物件条件が書かれている。最初に各自4枚ずつ配布）'
+      ],
+      groupSetup: '4〜5人のグループ活動（教室内を自由に歩き回って交渉する形式も可）',
+      steps: [
+        '1. 導入（5分）：自分の手持ちカードだけでは顧客の希望が叶わない状況を確認し、他の担当者から条件カードを譲り受ける交渉の仕方をモデル提示する。',
+        '2. カード配布（3分）：ミッションカード1枚と物件情報カード4枚を各自に配る（残りは山札にする）。',
+        '3. 交渉ラウンド（15分）：順番に他のメンバー1人を指名し、欲しい条件カードを丁寧な依頼表現で要求する。相手がそのカードを持っていれば渡し、持っていなければ「申し訳ありませんが、あいにく…」と断り、山札から1枚引く（Go Fish）。',
+        '4. 条件交換交渉（後半5分）：手持ちの不要カードと交換する形で交渉することも許可する。',
+        '5. 達成報告（5分）：3条件が揃った学習者は、どんな物件が成約できたかをグループ全体に報告する。'
+      ],
+      teacherFacilitation: '単に「『ペット可』ありますか？」と単語だけでやり取りするのを防ぐため、「顧客が困っているので、〜という条件の物件を譲っていただけないでしょうか」のように、背景や理由を一言添えるルールを導入すると発話の質が高まります。',
+      sampleDialogue: '学生A：田中さん、今「駅徒歩10分以内」の物件を探しているお客様がいるんですが、もし手持ちにあれば譲っていただけないでしょうか。\n学生B：すみません、今ちょうどその条件の物件は手元にないんです。\n学生A：そうですか。では、今は空きがないということでよろしいでしょうか。\n学生B：はい、申し訳ありません。その代わり「礼金なし」の物件ならご紹介できますよ。\n学生A：ありがとうございます。では、また後ほど相談させてください。',
+      winCondition: '自分のミッションカードに書かれた「3つの必須条件」すべてに対応する物件情報カードを最初に揃えた人が勝者（全員が揃うまで続けてもよい）。',
+      repetitionMechanism: '誰がどのカードを持っているか分からない状態で、複数の相手に対して何度も同じ依頼・確認・断りのやり取りを行うため、ターゲット表現の反復がゲームの進行そのものになります。',
+      advancedVariation: '【上級向け応用】各カードに「家賃上限」の制約を加え、単にカードを貰うのではなく「こちらの『南向き』カードと交換していただけないでしょうか」とバーター交渉を必須にする。',
+      assessmentMethod: '活動後の振り返りシートに「交渉でうまくいった表現」と「相手から断られたときの対応」を記述させ、教師がフィードバックを行う。',
+      slaCommentary: [
+        {
+          perspective: 'アウトプット仮説（Output Hypothesis）と気付き',
+          explanation: '相手に条件を譲ってもらうためには、正確な敬語や丁寧な依頼表現を使う必要があります。自分の発話が相手にどう受け止められるかを意識しながら産出することで、文法形式への「気付き（Noticing）」が促されると考えられています。'
+        },
+        {
+          perspective: '文脈に応じた発話方略の選択',
+          explanation: '相手の持ち札を推測しながら「誰に・どのタイミングで・どう頼むか」を判断するプロセスは、単なる文型練習を超えた社会言語学的能力の育成につながることが期待されます。'
+        }
+      ],
+      slides: {
+        slide1: {
+          title: '理想の物件条件マッチング交渉！',
+          purpose: '仲間と物件条件カードを交換・要求して、担当顧客の「3つの希望条件」を誰よりも早く揃えよう！',
+          rules: [
+            '自分の「ミッションカード（3条件）」は秘密にする',
+            '順番に1人を選び、欲しい条件を丁寧に依頼する',
+            '相手が持っていればゲット！なければ山札から1枚引く',
+            '3つの条件カードを最初に揃えた人が勝ち！'
+          ],
+          expressions: [
+            'もしよろしければ、〜ていただけないでしょうか',
+            '〜ということでよろしいでしょうか',
+            'あいにく今は手元にございません'
+          ],
+          example: 'A：「ペット可」の物件を探しているんですが、譲っていただけないでしょうか。\nB：すみません、今はないんです。\nA：今は空きがないということでよろしいでしょうか。'
+        },
+        slide2: {
+          title: 'SLAの視点：交渉タスクが言語習得を促す理由',
+          whyRepetition: '欲しいカードを持つ相手を探して複数のメンバーと交渉するため、依頼・確認・断りの表現を何度も自然な文脈で使うことになります。',
+          learningMechanism: [
+            '目的達成のためのアウトプットによる文法形式への「気付き」',
+            '対人関係に配慮した丁寧な依頼・断り方略の練習'
+          ],
+          teacherTips: [
+            '単語だけの要求（「ペット可ある？」）を禁止し、文レベルでの発話を促す',
+            '断られた後の「〜ということですね」の確認を評価ポイントにする'
+          ],
+          applicationExamples: [
+            'プロジェクトメンバーのスキル・役割分担の調整',
+            '地域イベントの準備物・担当割り振り'
+          ]
+        }
+      }
+    },
+    gameC: {
+      activityName: '退去時トラブルの「本当の原因」を突き止めろ！（20 Questions応用）',
+      purpose: '限られた質問回数（最大12〜15回）の中で、質問の切り口を工夫しながら、退去立ち会い時に発生したトラブルの原因と双方の認識のズレを推理・特定すること。',
+      targetLevel: '中級（N3〜N2相当：原因・経緯を探る質問と、仮説を確認する表現ができるレベル）',
+      scene: '賃貸マンションの退去立ち会い当日。管理会社と入居者の間で「原状回復費用」をめぐって認識の食い違いが起きている。',
+      targetExpressions: [
+        '〜について教えていただけないでしょうか',
+        'つまり、〜ということでよろしいでしょうか',
+        '〜という可能性はありますか'
+      ],
+      materials: [
+        '【出題者用】トラブル真相シート（例：「入居者が壁の画鋲の穴を隠そうとして市販のパテで補修したが、色が合わず逆に目立つシミになり、壁紙全体の張り替え費用を請求されている」などの具体的背景・原因・契約書の記載内容が書かれたシート4〜5種）',
+        '【質問者用】推理メモシート（質問回数チェック欄とメモ欄）'
+      ],
+      groupSetup: '4〜6人のグループ（1人が出題者＝事情を知る当事者役、残りのメンバーが協力して質問する調査チーム）',
+      steps: [
+        '1. 導入（5分）：「なぜトラブルになったのか？」をいきなり聞くのではなく、事実関係を整理しながら質問を絞り込むコツを確認する。',
+        '2. 状況提示（3分）：出題者はトラブルの「表面的な結果（例：退去時に10万円請求されて揉めている）」だけを読み上げる。',
+        '3. 質問・推理フェーズ（15分）：調査チームは相談しながら、合計12回まで質問できる。出題者は、質問が漠然としている場合は「はい／いいえ」のみで答え、具体的で丁寧な質問（「〜について教えていただけないでしょうか」）の場合はヒントとなる事実を1つ詳しく答える。',
+        '4. 最終確認・推理発表（5分）：調査チームは「つまり、〜ということでよろしいでしょうか」と真相をまとめて発表する。',
+        '5. 振り返り（5分）：どの質問が真相解明に役立ったかを振り返る。'
+      ],
+      teacherFacilitation: 'この活動の肝は「質問の質によって得られる情報量が変わる」というルールです。単なるYes/No質問ばかりだと12回では真相に辿り着けないため、学習者同士で「次は契約内容について聞きましょう」と相談する時間（メタ言語的な話し合い）を十分に確保してください。',
+      sampleDialogue: '質問者A：そのトラブルは、部屋の設備の故障が原因でしょうか。\n出題者：いいえ、違います。（※Yes/No質問なので短く回答）\n質問者B：では、入居者が行った修理や掃除の方法について教えていただけないでしょうか。\n出題者：はい、実は入居者が壁の小さな穴を自分で直そうとしたことがきっかけです。（※丁寧な情報要求質問なので詳しく回答）\n質問者A：つまり、良かれと思って自分で補修したことが裏目に出たということでよろしいでしょうか。\n出題者：その通りです！',
+      winCondition: '12回以内の質問で「トラブルの直接の原因」「入居者の意図」「管理会社側の主張」の3点を特定し、確認表現を使ってまとめられればチームの勝利。',
+      repetitionMechanism: '質問回数に上限があるため、チーム内で「何を聞くべきか」「今の答えはどういう意味か」を何度も確認し合う必要があります。その結果、情報要求表現と要約確認表現が集中して反復されます。',
+      advancedVariation: '【上級向け応用】出題者を2人（入居者役・管理会社役）にし、それぞれに「自分にとって都合の悪い事実」を隠させる。質問者は両者の発言の矛盾を突きながら、双方の合意点（妥協案）を提案するところまで行う。',
+      assessmentMethod: '12回の質問ログをシートに記録させ、①事実確認から原因推測へと質問を深められたか、②「つまり〜ということでよろしいでしょうか」で情報を統合できたかを評価する。',
+      slaCommentary: [
+        {
+          perspective: '発話の検索・想起と協働的対話（Collaborative Dialogue）',
+          explanation: 'チームメンバーと相談しながら質問文を組み立てる過程（協働的対話）では、互いに語彙や文型を補い合い、自分の知識の中から適切な表現を検索・想起するプロセスが活性化されることが期待されます。'
+        },
+        {
+          perspective: '質問方略と談話構成力の育成',
+          explanation: '「質問の仕方によって相手から引き出せる情報量が変わる」というルール設計により、学習者は単なる文の正しさだけでなく、相手から協力を引き出すための適切なポライトネスや質問方略を意識的に選択するようになります。'
+        }
+      ],
+      slides: {
+        slide1: {
+          title: '退去時トラブルの「真相」を突き止めろ！',
+          purpose: '質問の仕方を工夫して、12回以内の質問でトラブルの本当の原因と経緯を推理しよう！',
+          rules: [
+            '出題者はトラブルの「結果」だけを伝える',
+            '質問はチームで合計12回まで！',
+            'Yes/No質問 →「はい/いいえ」だけの回答',
+            '具体的な情報質問（「〜教えていただけないでしょうか」）→ 詳しいヒントがもらえる！'
+          ],
+          expressions: [
+            '〜について教えていただけないでしょうか',
+            'つまり、〜ということでよろしいでしょうか',
+            '〜という可能性はありますか'
+          ],
+          example: '質：入居者が行った補修の方法について教えていただけないでしょうか。\n出：実は、壁の穴を自分で直そうとしたことがきっかけです。\n質：つまり、自分で直そうとして失敗したということでよろしいでしょうか。'
+        },
+        slide2: {
+          title: 'SLAの視点：質問の質が発話を変える仕組み',
+          whyRepetition: '限られた質問回数で真相に迫るため、情報を整理して確認する質問（「つまり〜ということでよろしいでしょうか」）を何度も使う必然性が生まれます。',
+          learningMechanism: [
+            'チームで質問を相談する「協働的対話」による語彙・文型の想起',
+            '相手から詳しい情報を引き出すためのポライトネス方略の選択'
+          ],
+          teacherTips: [
+            '質問前にチームで30秒相談する時間を与えると発話の質が上がる',
+            '途中経過を黒板にメモして情報の整理を視覚的に助ける'
+          ],
+          applicationExamples: [
+            '職場でのシステム障害・業務ミスの原因究明',
+            '学校での生徒の欠席・進路変更の背景理解'
+          ]
+        }
+      }
+    }
+  };
+}
+</script>
+
+</body>
+</html>
