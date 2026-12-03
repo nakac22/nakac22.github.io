@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My English Communication Profile</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #2b4c7e;
+      --primary-light: #e8eff7;
+      --primary-hover: #1e375c;
+      --accent: #3a7ca5;
+      --accent-soft: #eef5f9;
+      --text: #1e293b;
+      --text-muted: #5a6a85;
+      --border: #dce3ec;
+      --success: #2e6f5e;
+      --success-bg: #eaf4f0;
+      --warn: #8c5a2b;
+      --warn-bg: #fbf3eb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(30, 41, 59, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .step-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-pill.done {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .lead-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin: 18px 0;
+    }
+
+    .lead-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .domain-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .domain-mini {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .domain-mini strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .domain-mini span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      text-decoration: underline;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .domain-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .question-context {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .scale-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scale-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 13px 16px;
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .scale-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .scale-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .scale-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .scale-btn.selected .scale-num {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Step 2: Radar Chart & Results */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 700px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+
+    .score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--surface);
+    }
+
+    .score-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .score-val {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .highlight-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 600px) {
+      .highlight-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hl-card {
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .hl-strength {
+      background: var(--success-bg);
+      border: 1px solid #c3dfd5;
+    }
+
+    .hl-strength h4 {
+      color: var(--success);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .hl-focus {
+      background: var(--warn-bg);
+      border: 1px solid #ead4be;
+    }
+
+    .hl-focus h4 {
+      color: var(--warn);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .hl-card ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .message-banner {
+      background: var(--primary-light);
+      border: 1px solid #c6d7eb;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .interrelation-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    details.answer-review {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+    }
+
+    details.answer-review summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+
+    .review-domain-block {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-domain-block h5 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .review-q {
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .review-q span:last-child {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--primary);
+    }
+
+    /* Step 3: Preferences Form */
+    .pref-group {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pref-group:last-of-type {
+      border-bottom: none;
+    }
+
+    .pref-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-option {
+      position: relative;
+    }
+
+    .chip-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-option label {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip-option input:checked + label {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Step 4: Recommendations & Final Learning Plan */
+    .method-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    .method-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .method-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .method-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .method-meta {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .method-meta strong {
+      color: var(--text);
+    }
+
+    .sla-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .weekly-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.88rem;
+    }
+
+    .weekly-table th, .weekly-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .weekly-table th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      width: 24%;
+    }
+
+    .reflection-box {
+      margin-bottom: 16px;
+    }
+
+    .reflection-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .reflection-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .student-info-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .student-info-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 11pt;
+      }
+      header, .no-print {
+        display: none !important;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        padding: 16px;
+        margin-bottom: 14px;
+        break-inside: avoid;
+      }
+      textarea, input[type="text"] {
+        border: 1px solid #999;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>My English Communication Profile</h1>
+      <p>Know Yourself. Choose Your Way. Grow Together.</p>
+    </div>
+    <div class="step-indicator" id="stepIndicator">
+      <span class="step-pill active" data-step="0">はじめに</span>
+      <span class="step-pill" data-step="1">STEP 1: 診断</span>
+      <span class="step-pill" data-step="2">STEP 2: 結果</span>
+      <span class="step-pill" data-step="3">STEP 3: 方針</span>
+      <span class="step-pill" data-step="4">STEP 4: プラン</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- INTRO SCREEN -->
+  <section id="screen-intro" class="card">
+    <h2>自分の英語コミュニケーションの特徴を知ろう</h2>
+    <p>英語によるコミュニケーションでは、文法や発音の正確さだけがすべてではありません。表情やジェスチャーの使い方、相手や場面への配慮、わからないときに聞き返す工夫など、さまざまな力が組み合わさって「伝わり合い」が生まれます。</p>
+
+    <div class="lead-box">
+      <p><strong>このツールの目的：</strong></p>
+      <p>これは英語力の優劣を測るテストではありません。6つの観点から今の自分の特徴を振り返り、自分の強みを活かしながら、無理なく続けられる学習方法を主体的に選ぶための自己診断ツールです。</p>
+    </div>
+
+    <h3>振り返る6つの領域（6 Domains）</h3>
+    <div class="domain-preview-grid">
+      <div class="domain-mini">
+        <strong>① 言語そのもの</strong>
+        <span>Linguistic Resources（語彙・文法・音声・構成）</span>
+      </div>
+      <div class="domain-mini">
+        <strong>② 言語に付随する表現資源</strong>
+        <span>Paralinguistic &amp; Multimodal（声・表情・図・補助ツール）</span>
+      </div>
+      <div class="domain-mini">
+        <strong>③ 文化・社会への理解</strong>
+        <span>Cultural &amp; Social Awareness（価値観・多様性・前提の自覚）</span>
+      </div>
+      <div class="domain-mini">
+        <strong>④ 場面・対人関係への適切さ</strong>
+        <span>Pragmatic &amp; Sociolinguistic（距離感・丁寧さ・配慮）</span>
+      </div>
+      <div class="domain-mini">
+        <strong>⑤ 相互行為・方略</strong>
+        <span>Interactional &amp; Strategic（聞き返し・言い換え・修復）</span>
+      </div>
+      <div class="domain-mini">
+        <strong>⑥ 態度・自己調整・主体性</strong>
+        <span>Affective &amp; Self-Regulatory（挑戦する姿勢・学びの調整）</span>
+      </div>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-muted);">※ 全24問（所要時間：約5〜8分）。回答データは外部サーバーには送信されず、お使いのブラウザ内にのみ一時保存されます。</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn-ghost" id="btnResetAll">保存データをリセット</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary hidden" id="btnResume">前回の続きから再開</button>
+        <button type="button" class="btn-primary" id="btnStart">自己診断をはじめる（全24問）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1: Q&A SCREEN -->
+  <section id="screen-step1" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="qDomainProgress">領域 1 / 6</span>
+        <span id="qCountProgress">質問 1 / 24</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="domain-badge" id="qDomainBadge">① 言語そのもの（Linguistic Resources）</div>
+    <div class="question-text" id="qText">質問文がここに表示されます</div>
+    <div class="question-context" id="qContext">具体的な場面のイメージ</div>
+
+    <div class="scale-options" id="scaleOptions"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="btnPrevQ">← 前の質問へ</button>
+      <button type="button" class="btn-primary" id="btnNextQ" disabled>次の質問へ →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: RESULTS VISUALIZATION -->
+  <section id="screen-step2" class="card hidden">
+    <h2>STEP 2：あなたのコミュニケーション・プロフィール</h2>
+
+    <div class="message-banner">
+      「これは、あなたの英語力を判定するテストではありません。今の自分の特徴を知り、これからの学び方を考えるためのプロフィールです。すべての領域を完璧にする必要はありません。自分の強みを生かしながら、自分なりの英語コミュニケーション能力を育てていきましょう。」
+    </div>
+
+    <div class="result-grid">
+      <div class="chart-box">
+        <svg id="radarSvg" viewBox="0 0 360 330" aria-label="6領域のレーダーチャート"></svg>
+        <span style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">※ 1.0〜5.0の自己評価平均（「0：判断できない」は計算から除外）</span>
+      </div>
+      <div class="score-list" id="scoreList"></div>
+    </div>
+
+    <div class="highlight-boxes">
+      <div class="hl-card hl-strength">
+        <h4>相対的に高く表れた領域（あなたの強み・リソース）</h4>
+        <ul id="highDomainsList"></ul>
+      </div>
+      <div class="hl-card hl-focus">
+        <h4>これから伸ばす余地がある領域（伸びしろ）</h4>
+        <ul id="lowDomainsList"></ul>
+      </div>
+    </div>
+
+    <div class="interrelation-note">
+      <strong>6つの領域のつながり：</strong> これら6つの領域は独立した別々の能力ではなく、互いに補い合う関係にあります。たとえば、「語彙や文法（①）」に不安があっても、「表情やジェスチャー（②）」や「言い換え・聞き返し（⑤）」、「間違いを恐れず伝えようとする姿勢（⑥）」を活かすことで、実際のコミュニケーションを十分に成立させることができます。
+    </div>
+
+    <details class="answer-review">
+      <summary>領域ごとの回答内容を詳しく確認する（クリックで開閉）</summary>
+      <div id="answerReviewContainer"></div>
+    </details>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="btnBackToQ">← 質問に戻って修正する</button>
+      <button type="button" class="btn-primary" id="btnToStep3">STEP 3：学習方法を考える →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: PREFERENCES & GOALS -->
+  <section id="screen-step3" class="card hidden">
+    <h2>STEP 3：自分に合った学習方法を考える</h2>
+    <p>診断結果とあわせて、あなたの目標や好みのスタイル教えてください。無理なく続けられそうな学習方法の候補を提案します。</p>
+
+    <form id="prefForm">
+      <div class="pref-group">
+        <span class="pref-label">1. 今後の学習で一番大切にしたい目標はどれですか？（1つ選択）</span>
+        <div class="chip-group" id="goalOptions">
+          <div class="chip-option"><input type="radio" name="goal" id="g1" value="overcome_weak" checked><label for="g1">苦手な領域を少し克服したい</label></div>
+          <div class="chip-option"><input type="radio" name="goal" id="g2" value="extend_strong"><label for="g2">得意な領域をさらに伸ばしたい</label></div>
+          <div class="chip-option"><input type="radio" name="goal" id="g3" value="balance"><label for="g3">全体的なバランスを整えたい</label></div>
+          <div class="chip-option"><input type="radio" name="goal" id="g4" value="practical"><label for="g4">実際のコミュニケーションで困らないようにしたい</label></div>
+          <div class="chip-option"><input type="radio" name="goal" id="g5" value="new_method"><label for="g5">新しい学習方法を試してみたい</label></div>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">2. どんな学習スタイル・活動が好みですか？（あてはまるものを複数選択可）</span>
+        <div class="chip-group">
+          <div class="chip-option"><input type="checkbox" name="style" id="s_readaloud" value="readaloud"><label for="s_readaloud">音読や声に出す練習が好き</label></div>
+          <div class="chip-option"><input type="checkbox" name="style" id="s_shadowing" value="shadowing"><label for="s_shadowing">シャドーイングに興味がある</label></div>
+          <div class="chip-option"><input type="checkbox" name="style" id="s_listening" value="listening"><label for="s_listening">英語の音声や動画を聞くのが好き</label></div>
+          <div class="chip-option"><input type="checkbox" name="style" id="s_reading" value="reading"><label for="s_reading">英文を読むのが好き</label></div>
+          <div class="chip-option"><input type="checkbox" name="style" id="s_game" value="game"><label for="s_game">ゲーム形式やクイズ感覚の活動が好き</label></div>
+          <div class="chip-option"><input type="checkbox" name="style" id="s_analysis" value="analysis"><label for="s_analysis">事例をじっくり考えたり分析したりするのが好き</label></div>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">3. 誰と取り組むのが取り組みやすいですか？</span>
+        <div class="chip-group">
+          <div class="chip-option"><input type="radio" name="social" id="soc_solo" value="solo"><label for="soc_solo">一人で自分のペースで取り組みたい</label></div>
+          <div class="chip-option"><input type="radio" name="social" id="soc_pair" value="pair"><label for="soc_pair">友人やクラスメイトと一緒の活動が好き</label></div>
+          <div class="chip-option"><input type="radio" name="social" id="soc_both" value="both" checked><label for="soc_both">一人でも誰かと一緒でもどちらでもよい</label></div>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">4. 1日に確保できそうな学習時間はどのくらいですか？</span>
+        <div class="chip-group">
+          <div class="chip-option"><input type="radio" name="time" id="t_5" value="5"><label for="t_5">1日 5〜10分程度（スキマ時間）</label></div>
+          <div class="chip-option"><input type="radio" name="time" id="t_15" value="15" checked><label for="t_15">1日 15〜20分程度</label></div>
+          <div class="chip-option"><input type="radio" name="time" id="t_30" value="30"><label for="t_30">1日 30分以上</label></div>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">5. 普段使いやすい教材・ツールはどれですか？（複数選択可）</span>
+        <div class="chip-group">
+          <div class="chip-option"><input type="checkbox" name="media" id="m_phone" value="smartphone" checked><label for="m_phone">スマートフォン・アプリ</label></div>
+          <div class="chip-option"><input type="checkbox" name="media" id="m_video" value="video"><label for="m_video">動画・音声配信</label></div>
+          <div class="chip-option"><input type="checkbox" name="media" id="m_paper" value="paper"><label for="m_paper">紙のノート・書籍・プリント</label></div>
+        </div>
+      </div>
+    </form>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="btnBackToStep2">← 診断結果に戻る</button>
+      <button type="button" class="btn-primary" id="btnGeneratePlan">学習プランを作成する →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: FINAL LEARNING PLAN -->
+  <section id="screen-step4" class="card hidden">
+    <h2>My Learning Plan（私だけの英語学習プラン）</h2>
+    <p style="font-size:0.9rem; color:var(--text-muted);">診断結果と希望条件をもとに、<strong>「あなたが試してみる価値のある方法」</strong>をピックアップしました。下の振り返り欄を記入して、印刷またはPDFとして保存できます。</p>
+
+    <div class="student-info-row">
+      <div>
+        <label style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">氏名 / ニックネーム（任意）</label>
+        <input type="text" id="studentName" placeholder="例：山田 太郎 / Taro" />
+      </div>
+      <div>
+        <label style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">授業名・日付（任意）</label>
+        <input type="text" id="courseDate" />
+      </div>
+    </div>
+
+    <div class="highlight-boxes">
+      <div class="hl-card hl-strength">
+        <h4>私の強み（自己評価が高かった領域）</h4>
+        <ul id="planStrengthList"></ul>
+      </div>
+      <div class="hl-card hl-focus">
+        <h4>今後伸ばしたい領域（フォーカス領域）</h4>
+        <ul id="planFocusList"></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:20px;">おすすめの学習方法（試してみる価値のあるアプローチ）</h3>
+    <div id="recommendedMethodsContainer"></div>
+
+    <h3 style="margin-top:24px;">1週間の学習プラン（モデル例）</h3>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">※ 提案された方法とあなたの確保できる時間をもとに自動生成したスケジュール例です。</p>
+    <table class="weekly-table" id="weeklyPlanTable"></table>
+
+    <h3 style="margin-top:24px;">自分へのメッセージ・振り返り（自由記述）</h3>
+    <div class="reflection-box">
+      <label for="refStrengths">1. My strengths：自分の強みは何だと思いますか？</label>
+      <span>（例：単語力はこれからだが、ジェスチャーや表情で相手に意図を伝えることは得意だと気づいた）</span>
+      <textarea id="refStrengths" rows="2" placeholder="ここに記入してください..."></textarea>
+    </div>
+
+    <div class="reflection-box">
+      <label for="refChallenges">2. My challenges：これから伸ばしたいことは何ですか？</label>
+      <span>（例：聞き取れなかったときに黙り込まず、聞き返したり言い換えたりする表現を増やしたい）</span>
+      <textarea id="refChallenges" rows="2" placeholder="ここに記入してください..."></textarea>
+    </div>
+
+    <div class="reflection-box">
+      <label for="refNextStep">3. My next step：そのために何をしてみたいですか？（自分で決めた最初の一歩）</label>
+      <span>（例：まずは通学中の10分で、よく使う聞き返しフレーズを5つ声に出して練習してみる）</span>
+      <textarea id="refNextStep" rows="2" placeholder="ここに記入してください..."></textarea>
+    </div>
+
+    <div class="btn-row no-print">
+      <button type="button" class="btn-secondary" id="btnBackToStep3">← 条件を変更する</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btnReviewStep2">プロフィール図を見る</button>
+        <button type="button" class="btn-primary" id="btnPrintPlan">🖨️ 印刷 / PDFとして保存する</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  "use strict";
+
+  // ==========================================
+  // 1. 6 Domains & 24 Questions Data
+  // ==========================================
+  const DOMAINS = [
+    {
+      id: "linguistic",
+      shortName: "① 言語そのもの",
+      fullName: "① 言語そのもの（Linguistic Resources）",
+      enName: "Linguistic Resources"
+    },
+    {
+      id: "multimodal",
+      shortName: "② 言語に付随する表現資源",
+      fullName: "② 言語に付随する表現資源（Paralinguistic & Multimodal Resources）",
+      enName: "Paralinguistic & Multimodal"
+    },
+    {
+      id: "cultural",
+      shortName: "③ 文化・社会への理解",
+      fullName: "③ 文化・社会への理解（Cultural & Social Awareness）",
+      enName: "Cultural & Social Awareness"
+    },
+    {
+      id: "pragmatic",
+      shortName: "④ 場面・対人関係への適切さ",
+      fullName: "④ 場面・状況・対人関係への適切さ（Pragmatic & Sociolinguistic Competence）",
+      enName: "Pragmatic & Sociolinguistic"
+    },
+    {
+      id: "strategic",
+      shortName: "⑤ 相互行為・方略",
+      fullName: "⑤ 相互行為・コミュニケーション方略（Interactional & Strategic Competence）",
+      enName: "Interactional & Strategic"
+    },
+    {
+      id: "affective",
+      shortName: "⑥ 態度・自己調整・主体性",
+      fullName: "⑥ 態度・自己調整・学習への主体性（Affective & Self-Regulatory Resources）",
+      enName: "Affective & Self-Regulatory"
+    }
+  ];
+
+  const QUESTIONS = [
+    // ① 言語そのもの
+    {
+      id: "q1", domain: "linguistic",
+      text: "自分の身近な話題や興味のあることについて、基本的な語彙や決まり文句を使って内容を伝えることができる。",
+      context: "場面イメージ：自己紹介や趣味、大学生活について英語で話す・書くとき"
+    },
+    {
+      id: "q2", domain: "linguistic",
+      text: "単語を単体で並べるだけでなく、自然な語のつながり（コロケーションやよく使われるフレーズ）を意識して表現できる。",
+      context: "場面イメージ：take a break や heavy rain のように、まとまりで表現を選ぶとき"
+    },
+    {
+      id: "q3", domain: "linguistic",
+      text: "「誰が・どうする・何を」といった英語の語順や基本的な文の組み立てを使って、誤解の少ない文を作ることができる。",
+      context: "場面イメージ：出来事の順序や理由を相手に順序立てて説明するとき"
+    },
+    {
+      id: "q4", domain: "linguistic",
+      text: "強調したい語を強く発音したり、文の区切りでポーズ（間）を入れたりして、聞き手に意味のまとまりが伝わるように話せる。",
+      context: "場面イメージ：プレゼンテーションや少し長めの説明を声に出して伝えるとき"
+    },
+
+    // ② 言語に付随する表現資源
+    {
+      id: "q5", domain: "multimodal",
+      text: "相手との距離や周囲の騒がしさに合わせて、声の大きさや話すスピード、間の取り方を調整できる。",
+      context: "場面イメージ：カフェやグループワークなど、少しざわついた場所で会話するとき"
+    },
+    {
+      id: "q6", domain: "multimodal",
+      text: "言葉だけでなく、うなずき・笑顔・視線・身振り手振り（ジェスチャー）を交えて、自分の気持ちや意図を伝えられる。",
+      context: "場面イメージ：「賛成です」「ちょっと迷っています」といった反応を表情や動きでも示すとき"
+    },
+    {
+      id: "q7", domain: "multimodal",
+      text: "言葉だけで説明しにくいときに、スマホの写真を見せたり、簡単な図や文字を紙に書いたりして補うことができる。",
+      context: "場面イメージ：日本の食べ物や道順、イベントの様子を相手に紹介するとき"
+    },
+    {
+      id: "q8", domain: "multimodal",
+      text: "辞書や翻訳ツールをただ丸写しするのではなく、自分の意図が伝わるかを確認しながら補助ツールとして上手に活用できる。",
+      context: "場面イメージ：海外の友人へのメッセージ作成や、調べ学習で英語を使うとき"
+    },
+
+    // ③ 文化・社会への理解
+    {
+      id: "q9", domain: "cultural",
+      text: "挨拶の仕方や話題の選び方、時間の感覚などには、文化的背景や個人の価値観による違いがあることを理解している。",
+      context: "場面イメージ：初対面の相手と雑談をするときに、相手の反応の違いに気づく場面"
+    },
+    {
+      id: "q10", domain: "cultural",
+      text: "同じ英語表現であっても、国や地域、文脈によって受け止められ方やニュアンスが異なることがあると意識している。",
+      context: "場面イメージ：映画やSNSの英語表現が、教科書で習った意味と少し違うと感じるとき"
+    },
+    {
+      id: "q11", domain: "cultural",
+      text: "アメリカやイギリスの英語だけでなく、アジアやヨーロッパなど多様な地域の英語やアクセントも自然な英語として受け止められる。",
+      context: "場面イメージ：さまざまな国・地域出身の留学生や観光客の英語を聞くとき"
+    },
+    {
+      id: "q12", domain: "cultural",
+      text: "会話の中で違和感を持ったとき、「相手が失礼だ」とすぐ決めつけず、自分自身の文化的な思い込みや前提を振り返ることができる。",
+      context: "場面イメージ：相手の返答が思ったより短かったり、ストレートだったりしたとき"
+    },
+
+    // ④ 場面・状況・対人関係への適切さ
+    {
+      id: "q13", domain: "pragmatic",
+      text: "親しい友人に対して話すときと、教員や初対面の相手に対して話すときで、表現の丁寧さを変えることができる。",
+      context: "場面イメージ：友人に「手伝って」と言うときと、先生に質問・依頼をするとき"
+    },
+    {
+      id: "q14", domain: "pragmatic",
+      text: "お願いや断り、反対意見を伝えるときに、直接的すぎて相手を驚かせないようクッション言葉や柔らかい表現を選べる。",
+      context: "場面イメージ：誘いを断るときや、グループ議論で別のアイデアを提案するとき"
+    },
+    {
+      id: "q15", domain: "pragmatic",
+      text: "メールやチャット、対面での会話、発表など、コミュニケーションの場面や目的に応じてことば遣いを切り替えられる。",
+      context: "場面イメージ：SNSの短いメッセージと、授業の課題メールを書き分けるとき"
+    },
+    {
+      id: "q16", domain: "pragmatic",
+      text: "相手の知識量や立場を想像し、専門用語や日本独自の言葉を使うときには簡単な補足説明を加えるなどの配慮ができる。",
+      context: "場面イメージ：日本の大学制度（ゼミやサークルなど）を留学生に説明するとき"
+    },
+
+    // ⑤ 相互行為・コミュニケーション方略
+    {
+      id: "q17", domain: "strategic",
+      text: "相手の言ったことが聞き取れなかったり意味がわからなかったりしたとき、黙り込まずに聞き返したり確認したりできる。",
+      context: "場面イメージ：「もう少しゆっくり話してもらえますか？」「〇〇という意味ですか？」と尋ねるとき"
+    },
+    {
+      id: "q18", domain: "strategic",
+      text: "自分の言ったことが相手にうまく伝わっていないと感じたとき、別の簡単な言葉や具体例を使って言い直すことができる。",
+      context: "場面イメージ：相手が首をかしげたときに、表現を変えてもう一度説明するとき"
+    },
+    {
+      id: "q19", domain: "strategic",
+      text: "言いたい英単語が思い出せないときでも、知っている別の単語や説明を組み合わせて意味を補うことができる。",
+      context: "場面イメージ：「冷蔵庫」が出てこないときに「食べ物を冷たく保つ箱」のように説明するとき"
+    },
+    {
+      id: "q20", domain: "strategic",
+      text: "会話の中で誤解や認識のズレが生じたとき、やり取りを続けながら軌道修正（修復）しようと試みることができる。",
+      context: "場面イメージ：待ち合わせの時間や場所の認識が食い違っていたと気づいたとき"
+    },
+
+    // ⑥ 態度・自己調整・学習への主体性
+    {
+      id: "q21", domain: "affective",
+      text: "文法や発音の間違いを過度に恐れず、まずは自分の考えや気持ちを伝えようと行動に移すことができる。",
+      context: "場面イメージ：授業のペアワークや留学生との交流で発言するチャンスがあるとき"
+    },
+    {
+      id: "q22", domain: "affective",
+      text: "完璧な英語でなくても、今自分が持っている語彙や表現を総動員してコミュニケーションを続けようとする姿勢がある。",
+      context: "場面イメージ：準備していなかった質問を急に投げかけられたとき"
+    },
+    {
+      id: "q23", domain: "affective",
+      text: "相手が自分と異なるアクセントや表現を使っていても、批判的に見るのではなく、伝えようとする意図を汲み取ろうとする。",
+      context: "場面イメージ：英語を母語としない相手同士でペアワークや議論をするとき"
+    },
+    {
+      id: "q24", domain: "affective",
+      text: "自分の得意なことや苦手なことを客観的に振り返り、目的に合わせて学習のやり方や教材を工夫・調整することができる。",
+      context: "場面イメージ：「単語帳だけだと続かないから動画を取り入れよう」とやり方を変えるとき"
+    }
+  ];
+
+  const SCALE_OPTIONS = [
+    { val: 5, label: "かなり得意・自信がある" },
+    { val: 4, label: "比較的得意" },
+    { val: 3, label: "どちらともいえない・状況による" },
+    { val: 2, label: "少し苦手" },
+    { val: 1, label: "かなり苦手" },
+    { val: 0, label: "経験がなく、判断できない" }
+  ];
+
+  // ==========================================
+  // 2. SLA-Informed Learning Methods Database
+  // ==========================================
+  const LEARNING_METHODS = [
+    {
+      id: "chunk_learning",
+      name: "語彙・表現のチャンク学習（Chunk Learning）",
+      domains: ["linguistic", "pragmatic"],
+      styles: ["reading", "readaloud", "analysis"],
+      social: ["solo", "both"],
+      media: ["smartphone", "paper"],
+      minTime: 5,
+      defaultTime: "1回 10分",
+      aim: "単語を1語ずつではなく「意味のまとまり（定型表現・コロケーション）」で覚え、会話や作文での処理負荷を下げる。",
+      howTo: "日常や授業で使いたいフレーズ（例：Could you tell me more about...? / It depends on...）を1日3〜5個選び、場面を想像しながら声に出して例文ごとメモする。",
+      sla: "用法基盤モデル（Usage-based approach）や定型表現研究では、チャンクの蓄積が流暢さと文脈への適切さを支えることが示唆されています。"
+    },
+    {
+      id: "read_aloud",
+      name: "意味を意識した音読（Meaning-Focused Read Aloud）",
+      domains: ["linguistic", "affective"],
+      styles: ["readaloud", "reading"],
+      social: ["solo", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 5,
+      defaultTime: "1回 10〜15分",
+      aim: "文字と音声の結びつきを強化し、英語の語順のまま意味の区切り（ポーズ）や強弱をつけて処理する感覚を養う。",
+      howTo: "内容が完全に理解できる短い英文を用意し、スラッシュ（意味の区切り）を入れてから、聞き手に意味を届けるつもりで3〜5回音読する。",
+      sla: "音韻符号化の自動化やプロソディ（リズム・イントネーション）の習得を促し、読解と発話の橋渡しになるとされています。"
+    },
+    {
+      id: "shadowing",
+      name: "シャドーイング（Shadowing）",
+      domains: ["linguistic"],
+      styles: ["shadowing", "listening"],
+      social: ["solo", "both"],
+      media: ["smartphone", "video"],
+      minTime: 10,
+      defaultTime: "1回 10〜15分",
+      aim: "音声知覚（音を正確に聞き取る力）の自動化を高め、英語特有のリズムや音のつながりに慣れる。",
+      howTo: "スクリプトを見て意味を確認した1分程度の音声を使い、音声のすぐ後ろを影のように追いかけて発話する（最初は小声や口パクでも可）。",
+      sla: "日本のEFL環境における研究を中心に、音声知覚の自動化とワーキングメモリ資源の節約に寄与することが報告されています（ただし内容理解を伴う素材選びが重要です）。"
+    },
+    {
+      id: "dictation",
+      name: "ディクテーション・部分書き取り（Dictation）",
+      domains: ["linguistic"],
+      styles: ["listening", "analysis"],
+      social: ["solo", "both"],
+      media: ["smartphone", "paper", "video"],
+      minTime: 10,
+      defaultTime: "1回 15分",
+      aim: "自分が聞き取れている音と、聞き落としている音（弱形や音の連結など）のギャップに気づく。",
+      howTo: "30秒〜1分程度の短い英語音声を1文ずつ止めて書き取り、スクリプトと照らし合わせて「なぜ聞き取れなかったか」を確認する。",
+      sla: "インプット処理における「気づき（Noticing）」を促し、自分の音声知覚の弱点を具体的に特定する効果があります。"
+    },
+    {
+      id: "extensive_reading",
+      name: "やさしい英語の多読（Extensive Reading）",
+      domains: ["linguistic", "cultural", "affective"],
+      styles: ["reading"],
+      social: ["solo", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 15,
+      defaultTime: "1回 15〜20分",
+      aim: "辞書を引かずにスラスラ読める英文に大量に触れることで、英語を英語のまま理解する感覚と読書への自信を育てる。",
+      howTo: "「1ページに知らない単語が2〜3個以下」のレベルのGraded Readers（学習者向け読み物）や興味のある記事を選び、ストーリーを楽しみながら読む。",
+      sla: "大量の理解可能なインプット（Comprehensible Input）を通じて、語彙の偶発的学習や処理速度の向上、情意面の不安軽減が期待されます。"
+    },
+    {
+      id: "extensive_listening",
+      name: "興味ベース的多聴（Extensive Listening）",
+      domains: ["linguistic", "cultural", "affective"],
+      styles: ["listening"],
+      social: ["solo", "both"],
+      media: ["smartphone", "video"],
+      minTime: 10,
+      defaultTime: "1回 10〜20分",
+      aim: "完璧に聞き取ろうとするプレッシャーを手放し、大意をつかみながら生の英語のリズムや話題展開に慣れる。",
+      howTo: "自分の趣味や専門に近いポッドキャスト、YouTube、学習者向けニュースなどを選び、全体の7〜8割程度内容がわかる速度で楽しむ。",
+      sla: "自律的なインプット量の確保と、細部にこだわらず全体像を捉えるトップダウン処理の活性化に有効とされています。"
+    },
+    {
+      id: "spaced_repetition",
+      name: "間隔反復による表現定着（Spaced Repetition）",
+      domains: ["linguistic"],
+      styles: ["game", "analysis"],
+      social: ["solo", "both"],
+      media: ["smartphone", "paper"],
+      minTime: 5,
+      defaultTime: "1回 5〜10分",
+      aim: "忘却のタイミングに合わせて復習を分散させることで、短期記憶から長期記憶へ効率よく移行させる。",
+      howTo: "単語アプリ（Ankiなど）や自作カードを使い、1日後・3日後・1週間後と間隔を空けて「意味と使い方のセット」を確認する。",
+      sla: "認知心理学・SLAにおける分散効果（Spacing Effect）に基づき、一度に長時間詰め込むよりも高い長期保持率が示されています。"
+    },
+    {
+      id: "retrieval_practice",
+      name: "検索練習（Retrieval Practice）",
+      domains: ["linguistic", "strategic"],
+      styles: ["game", "readaloud"],
+      social: ["solo", "pair", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 5,
+      defaultTime: "1回 10分",
+      aim: "テキストを見直すだけでなく「記憶から思い出す」プロセスを繰り返すことで、実際の会話で表現を引き出す力を鍛える。",
+      howTo: "学んだ表現や読んだ記事の内容を、ノートを閉じた状態で「日本語のヒントだけを見て英語で言ってみる」「1分間で要約してみる」。",
+      sla: "テスト効果（Testing Effect）として知られ、再読（見直し）よりも能動的な想起（Retrieval）の方が知識のアクセス性を高めることが示されています。"
+    },
+    {
+      id: "paraphrasing",
+      name: "言い換え練習（Paraphrasing Practice）",
+      domains: ["strategic", "linguistic", "affective"],
+      styles: ["game", "readaloud", "analysis"],
+      social: ["solo", "pair", "both"],
+      media: ["smartphone", "paper"],
+      minTime: 5,
+      defaultTime: "1回 10分",
+      aim: "難しい単語を知らなくても、すでに持っている基本語彙で説明し直す「コミュニケーション方略」を身につける。",
+      howTo: "「自動販売機」「割り勘」「満員電車」などの身近な日本語を、あえて1単語に訳さず中学レベルの英語（It's a machine that... 等）で説明してみる。",
+      sla: "コミュニケーション方略（Communication Strategies）の指導研究では、言い換えの練習が発話の継続性と自信（自己効力感）を高めることが報告されています。"
+    },
+    {
+      id: "info_gap",
+      name: "情報差活動・タブーゲーム（Information Gap）",
+      domains: ["strategic", "multimodal", "affective"],
+      styles: ["game"],
+      social: ["pair", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 10〜15分",
+      aim: "お互いに知らない情報を伝え合う必然性の中で、聞き返し・確認・ジェスチャーを総動員して「通じる体験」を積む。",
+      howTo: "ペアの片方だけが写真や地図を見て言葉と身振りで説明し、もう片方が質問しながら絵を描いたり正解を当てたりする（単語当てゲームも有効）。",
+      sla: "相互行為仮説（Interaction Hypothesis）において、意味交渉（Negotiation for Meaning）が生まれる活動は言語習得と方略使用を強く促すとされています。"
+    },
+    {
+      id: "role_play",
+      name: "場面別ロールプレイ（Situational Role-Play）",
+      domains: ["pragmatic", "multimodal", "strategic"],
+      styles: ["game", "readaloud"],
+      social: ["pair", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 15分",
+      aim: "相手との関係（友人・先生・店員など）や場面に応じて、丁寧さや声のトーン、表情を適切に切り替える練習をする。",
+      howTo: "「先生のオフィスアワーに課題の相談に行く」「友人の誘いを丁寧に断る」などの状況設定を決め、相手役と役割を演じて振り返る。",
+      sla: "語用論的能力（Pragmatic Competence）の習得には、文脈や人間関係のパラメータを意識した実践とフィードバックが重要とされています。"
+    },
+    {
+      id: "task_activity",
+      name: "目的達成型タスク活動（Task-Based Activity）",
+      domains: ["strategic", "pragmatic", "affective"],
+      styles: ["game", "analysis"],
+      social: ["pair", "both"],
+      media: ["smartphone", "paper"],
+      minTime: 15,
+      defaultTime: "1回 15〜20分",
+      aim: "文法の正確さよりも「制限時間内に合意形成する・計画を立てる」といった現実的なゴール達成に意識を向けて英語を使う。",
+      howTo: "ペアや小グループで「予算1万円で留学生を案内する1日プランを作る」などの課題を英語で話し合い、結果をまとめる。",
+      sla: "タスク中心の言語指導（TBLT）では、意味のやり取りを優先する中で必要な言語形式への気づきと実践力が育つとされています。"
+    },
+    {
+      id: "pair_work",
+      name: "1分間トピックトーク＆質問ペアワーク",
+      domains: ["strategic", "affective", "multimodal"],
+      styles: ["readaloud", "game"],
+      social: ["pair", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 10分",
+      aim: "短い時間で自分の話を伝え、相手から質問を受けるサイクルを繰り返すことで、会話のキャッチボールへの心理的ハードルを下げる。",
+      howTo: "「最近食べた美味しいもの」など身近なテーマで1分話し、聞き手は必ず1つ質問（How was it? / Why? 等）をする。同じ話を別の相手にもう一度話すとさらに効果的。",
+      sla: "4/3/2テクニックなどの反復発話（Task Repetition）研究では、同じ内容を相手を変えて繰り返すことで流暢さと複雑さが向上することが示されています。"
+    },
+    {
+      id: "world_englishes",
+      name: "多様な英語の音声を聞き比べる活動（World Englishes Listening）",
+      domains: ["cultural", "linguistic", "affective"],
+      styles: ["listening", "analysis"],
+      social: ["solo", "pair", "both"],
+      media: ["video", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 10〜15分",
+      aim: "多様な地域・背景を持つ話者の英語に触れることで、単一の「ネイティブ発音」へのこだわりを手放し、国際共通語としての英語観を広げる。",
+      howTo: "国際会議のスピーチ、シンガポールやインド・ヨーロッパなどの英語インタビュー動画、または音声アーカイブ（IDEA等）を聞き、特徴や聞き取りのコツをメモする。",
+      sla: "国際英語論（World Englishes / ELF研究）では、多様な変種への接触経験がリスニングの適応力と異文化への寛容性を高めることが指摘されています。"
+    },
+    {
+      id: "intercultural_cases",
+      name: "異文化コミュニケーションの事例検討（Critical Incidents）",
+      domains: ["cultural", "pragmatic"],
+      styles: ["reading", "analysis"],
+      social: ["solo", "pair", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 15分",
+      aim: "文化的な価値観やコミュニケーションスタイルの違いによる行き違いの事例を読み解き、多角的な視点を養う。",
+      howTo: "異文化間でのちょっとしたすれ違いのエピソード（クリティカル・インシデント）を読み、「なぜ双方がそう行動したのか」を複数の立場から考えてみる。",
+      sla: "異文化間能力（Intercultural Competence）の育成において、自文化の前提を相対化し、他者の視点を想像する省察的活動が有効とされています。"
+    },
+    {
+      id: "multimodal_explain",
+      name: "ジェスチャーや図を活用した説明活動（Multimodal Presentation）",
+      domains: ["multimodal", "strategic", "affective"],
+      styles: ["readaloud", "game"],
+      social: ["solo", "pair", "both"],
+      media: ["paper", "smartphone", "video"],
+      minTime: 10,
+      defaultTime: "1回 10〜15分",
+      aim: "言葉だけで完璧に説明しようとする負担を減らし、写真・イラスト・ジェスチャー・声の抑揚を組み合わせて伝える力を伸ばす。",
+      howTo: "スマホの写真1枚や手描きの簡単な図を見せながら、指差しや身振りを交えて30秒〜1分で紹介する練習をする（鏡やスマホの自撮り確認も効果的）。",
+      sla: "マルチモーダル・コミュニケーション研究では、非言語資源と言語資源を統合して使うことが理解促進と発話不安の低減につながることが示されています。"
+    },
+    {
+      id: "misunderstanding_analysis",
+      name: "コミュニケーション上の誤解を分析する活動",
+      domains: ["strategic", "pragmatic", "cultural"],
+      styles: ["analysis", "reading"],
+      social: ["solo", "pair", "both"],
+      media: ["paper", "video", "smartphone"],
+      minTime: 10,
+      defaultTime: "1回 15分",
+      aim: "会話が噛み合わなかった原因を「自分の英語力不足」だけに帰属させず、前提の違いや確認不足などの構造から冷静に分析する。",
+      howTo: "映画・ドラマのすれ違いシーンや自分の過去の経験を取り上げ、「どのタイミングで、どんな一言（確認・言い換え）があれば防げたか」を書き出す。",
+      sla: "語用論的失敗（Pragmatic Failure）や修復（Repair）の分析は、言語形式だけでなく文脈と相互行為へのメタ認知的気づきを高めます。"
+    },
+    {
+      id: "reflection_log",
+      name: "学習記録・リフレクション（Learning Log & Reflection）",
+      domains: ["affective", "strategic"],
+      styles: ["analysis"],
+      social: ["solo", "both"],
+      media: ["paper", "smartphone"],
+      minTime: 5,
+      defaultTime: "1回 5分",
+      aim: "「できなかったこと」だけでなく「工夫して通じたこと・試したこと」を記録し、自分に合った学び方を主体的に調整する。",
+      howTo: "週に1〜2回、学習や授業後に「今日使ってみた表現」「うまくいった工夫」「次に試すこと」を3行だけノートやスマホに記録する。",
+      sla: "自己調整学習（Self-Regulated Learning）および学習者オートノミーの研究では、振り返りと目標調整の習慣が継続的な動機づけを支えることが示されています。"
+    }
+  ];
+
+  // ==========================================
+  // 3. Application State & Persistence
+  // ==========================================
+  const STORAGE_KEY = "mecp_prototype_v1";
+
+  let state = {
+    step: 0, // 0: intro, 1: Q&A, 2: results, 3: preferences, 4: plan
+    currentQ: 0,
+    answers: {}, // { q1: 4, ... }
+    prefs: {
+      goal: "overcome_weak",
+      styles: ["listening"],
+      social: "both",
+      time: "15",
+      media: ["smartphone"]
+    },
+    planNotes: {
+      studentName: "",
+      courseDate: "",
+      strengths: "",
+      challenges: "",
+      nextStep: ""
+    }
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage errors (e.g., private browsing)
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign({}, state, parsed);
+        }
+      }
+    } catch (e) {
+      // Ignore parse errors
+    }
+  }
+
+  function clearState() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    state = {
+      step: 0,
+      currentQ: 0,
+      answers: {},
+      prefs: {
+        goal: "overcome_weak",
+        styles: [],
+        social: "both",
+        time: "15",
+        media: ["smartphone"]
+      },
+      planNotes: {
+        studentName: "",
+        courseDate: getTodayString(),
+        strengths: "",
+        challenges: "",
+        nextStep: ""
+      }
+    };
+  }
+
+  function getTodayString() {
+    const d = new Date();
+    return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  // ==========================================
+  // 4. Navigation & Screen Rendering
+  // ==========================================
+  const screens = {
+    0: document.getElementById("screen-intro"),
+    1: document.getElementById("screen-step1"),
+    2: document.getElementById("screen-step2"),
+    3: document.getElementById("screen-step3"),
+    4: document.getElementById("screen-step4")
+  };
+
+  function goToStep(stepNum) {
+    state.step = stepNum;
+    saveState();
+
+    Object.keys(screens).forEach(k => {
+      screens[k].classList.toggle("hidden", Number(k) !== stepNum);
+    });
+
+    const pills = document.querySelectorAll(".step-pill");
+    pills.forEach(pill => {
+      const s = Number(pill.dataset.step);
+      pill.classList.remove("active", "done");
+      if (s === stepNum) {
+        pill.classList.add("active");
+      } else if (s < stepNum) {
+        pill.classList.add("done");
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (stepNum === 0) renderIntro();
+    if (stepNum === 1) renderQuestion();
+    if (stepNum === 2) renderResults();
+    if (stepNum === 3) renderPrefsForm();
+    if (stepNum === 4) renderFinalPlan();
+  }
+
+  // ==========================================
+  // 5. Intro & Step 1 (Q&A)
+  // ==========================================
+  function renderIntro() {
+    const answeredCount = Object.keys(state.answers).length;
+    const btnResume = document.getElementById("btnResume");
+    if (answeredCount > 0) {
+      btnResume.classList.remove("hidden");
+      if (answeredCount >= QUESTIONS.length) {
+        btnResume.textContent = "前回の診断結果を見る";
+      } else {
+        btnResume.textContent = `前回の続きから再開（${answeredCount} / ${QUESTIONS.length}問回答済み）`;
+      }
+    } else {
+      btnResume.classList.add("hidden");
+    }
+  }
+
+  function renderQuestion() {
+    const idx = state.currentQ;
+    const q = QUESTIONS[idx];
+    const domainObj = DOMAINS.find(d => d.id === q.domain);
+    const domainIndex = DOMAINS.findIndex(d => d.id === q.domain) + 1;
+
+    document.getElementById("qDomainProgress").textContent = `領域 ${domainIndex} / ${DOMAINS.length}`;
+    document.getElementById("qCountProgress").textContent = `質問 ${idx + 1} / ${QUESTIONS.length}`;
+    document.getElementById("progressFill").style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+
+    document.getElementById("qDomainBadge").textContent = domainObj.fullName;
+    document.getElementById("qText").textContent = `Q${idx + 1}. ${q.text}`;
+    document.getElementById("qContext").textContent = q.context;
+
+    const container = document.getElementById("scaleOptions");
+    container.innerHTML = "";
+    const currentAns = state.answers[q.id];
+
+    SCALE_OPTIONS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scale-btn" + (currentAns === opt.val ? " selected" : "");
+      btn.innerHTML = `<span class="scale-num">${opt.val}</span><span>${opt.label}</span>`;
+      btn.addEventListener("click", () => {
+        state.answers[q.id] = opt.val;
+        saveState();
+        // Highlight immediately
+        container.querySelectorAll(".scale-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        document.getElementById("btnNextQ").disabled = false;
+      });
+      container.appendChild(btn);
+    });
+
+    document.getElementById("btnPrevQ").disabled = (idx === 0);
+    const btnNext = document.getElementById("btnNextQ");
+    btnNext.disabled = (currentAns === undefined);
+    btnNext.textContent = (idx === QUESTIONS.length - 1) ? "診断結果を見る →" : "次の質問へ →";
+  }
+
+  // ==========================================
+  // 6. Step 2 (Calculations & SVG Radar Chart)
+  // ==========================================
+  function calculateDomainStats() {
+    return DOMAINS.map(domain => {
+      const qs = QUESTIONS.filter(q => q.domain === domain.id);
+      const validVals = qs
+        .map(q => state.answers[q.id])
+        .filter(v => v !== undefined && v > 0);
+
+      const avg = validVals.length > 0
+        ? Number((validVals.reduce((a, b) => a + b, 0) / validVals.length).toFixed(2))
+        : 0;
+
+      return {
+        ...domain,
+        average: avg,
+        validCount: validVals.length,
+        questions: qs
+      };
+    });
+  }
+
+  function getRelativeStrengthsAndFocus(stats) {
+    const scored = stats.filter(s => s.validCount > 0);
+    if (scored.length === 0) {
+      return { highs: stats.slice(0, 2), lows: stats.slice(0, 2) };
+    }
+    const sortedDesc = [...scored].sort((a, b) => b.average - a.average);
+    const maxVal = sortedDesc[0].average;
+    const highs = sortedDesc.filter(s => s.average >= maxVal - 0.25).slice(0, 2);
+    if (highs.length === 0) highs.push(sortedDesc[0]);
+
+    const sortedAsc = [...scored].sort((a, b) => a.average - b.average);
+    const minVal = sortedAsc[0].average;
+    const lows = sortedAsc
+      .filter(s => !highs.some(h => h.id === s.id) && s.average <= minVal + 0.35)
+      .slice(0, 2);
+    if (lows.length === 0 && sortedAsc.length > 0) {
+      const fallback = sortedAsc.find(s => !highs.some(h => h.id === s.id)) || sortedAsc[0];
+      lows.push(fallback);
+    }
+
+    return { highs, lows };
+  }
+
+  function renderRadarChart(stats) {
+    const svg = document.getElementById("radarSvg");
+    const cx = 180;
+    const cy = 165;
+    const maxR = 105;
+    const levels = [1, 2, 3, 4, 5];
+
+    let svgHtml = "";
+
+    // Concentric hexagons
+    levels.forEach(lvl => {
+      const r = (lvl / 5) * maxR;
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      svgHtml += `<polygon points="${pts.join(" ")}" fill="${lvl === 5 ? "#ffffff" : "none"}" stroke="#cbd5e1" stroke-width="${lvl === 5 ? "1.5" : "1"}" />`;
+      // Scale number on top axis
+      svgHtml += `<text x="${cx + 4}" y="${cy - r + 4}" font-size="9" fill="#64748b">${lvl}</text>`;
+    });
+
+    // Axes and Labels
+    const labelOffsets = [
+      { dx: 0, dy: -16, anchor: "middle" },   // Top: ①
+      { dx: 14, dy: -6, anchor: "start" },     // Top-Right: ②
+      { dx: 14, dy: 14, anchor: "start" },     // Bottom-Right: ③
+      { dx: 0, dy: 22, anchor: "middle" },     // Bottom: ④
+      { dx: -14, dy: 14, anchor: "end" },      // Bottom-Left: ⑤
+      { dx: -14, dy: -6, anchor: "end" }       // Top-Left: ⑥
+    ];
+
+    const shortLabels = [
+      ["① 言語そのもの", "(Linguistic)"],
+      ["② 付随的資源", "(Multimodal)"],
+      ["③ 文化・社会", "(Cultural)"],
+      ["④ 場面・適切さ", "(Pragmatic)"],
+      ["⑤ 相互行為", "(Strategic)"],
+      ["⑥ 態度・主体性", "(Affective)"]
+    ];
+
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 2;
+      const x = cx + maxR * Math.cos(angle);
+      const y = cy + maxR * Math.sin(angle);
+      svgHtml += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />`;
+
+      const lx = x + labelOffsets[i].dx;
+      const ly = y + labelOffsets[i].dy;
+      svgHtml += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${labelOffsets[i].anchor}" font-size="11" font-weight="700" fill="#1e293b">${shortLabels[i][0]}</text>`;
+      svgHtml += `<text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${labelOffsets[i].anchor}" font-size="9.5" fill="#5a6a85">${shortLabels[i][1]}</text>`;
+    }
+
+    // Data Polygon
+    const dataPts = [];
+    const circles = [];
+    stats.forEach((st, i) => {
+      const val = st.average > 0 ? st.average : 0;
+      const r = (val / 5) * maxR;
+      const angle = (Math.PI / 3) * i - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      dataPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      circles.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5" />`);
+    });
+
+    svgHtml += `<polygon points="${dataPts.join(" ")}" fill="rgba(43, 76, 126, 0.24)" stroke="#2b4c7e" stroke-width="2.5" />`;
+    svgHtml += circles.join("");
+
+    svg.innerHTML = svgHtml;
+  }
+
+  function renderResults() {
+    const stats = calculateDomainStats();
+    renderRadarChart(stats);
+
+    // Score bars
+    const scoreList = document.getElementById("scoreList");
+    scoreList.innerHTML = "";
+    stats.forEach(st => {
+      const displayVal = st.validCount > 0 ? st.average.toFixed(2) : "未評価（0のみ）";
+      const pct = st.validCount > 0 ? (st.average / 5) * 100 : 0;
+      const item = document.createElement("div");
+      item.className = "score-item";
+      item.innerHTML = `
+        <div class="score-item-top">
+          <span>${st.shortName}</span>
+          <span class="score-val">${displayVal} <small style="font-weight:400; color:var(--text-muted);">/ 5.0</small></span>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+      `;
+      scoreList.appendChild(item);
+    });
+
+    // High & Low domains
+    const { highs, lows } = getRelativeStrengthsAndFocus(stats);
+    const highList = document.getElementById("highDomainsList");
+    const lowList = document.getElementById("lowDomainsList");
+    highList.innerHTML = highs.map(h => `<li><strong>${h.shortName}</strong>（平均 ${h.average.toFixed(2)}）</li>`).join("");
+    lowList.innerHTML = lows.map(l => `<li><strong>${l.shortName}</strong>（平均 ${l.average.toFixed(2)}）</li>`).join("");
+
+    // Answer review accordion
+    const reviewContainer = document.getElementById("answerReviewContainer");
+    reviewContainer.innerHTML = "";
+    stats.forEach(st => {
+      const block = document.createElement("div");
+      block.className = "review-domain-block";
+      let qHtml = `<h5>${st.fullName}（平均: ${st.validCount > 0 ? st.average.toFixed(2) : "―"}）</h5>`;
+      st.questions.forEach(q => {
+        const ans = state.answers[q.id];
+        const opt = SCALE_OPTIONS.find(o => o.val === ans);
+        const label = opt ? `${opt.val}（${opt.label}）` : "未回答";
+        qHtml += `<div class="review-q"><span>${q.text}</span><span>${label}</span></div>`;
+      });
+      block.innerHTML = qHtml;
+      reviewContainer.appendChild(block);
+    });
+  }
+
+  // ==========================================
+  // 7. Step 3 (Preferences)
+  // ==========================================
+  function renderPrefsForm() {
+    const goalRadio = document.querySelector(`input[name="goal"][value="${state.prefs.goal}"]`);
+    if (goalRadio) goalRadio.checked = true;
+
+    document.querySelectorAll(`input[name="style"]`).forEach(cb => {
+      cb.checked = state.prefs.styles.includes(cb.value);
+    });
+
+    const socialRadio = document.querySelector(`input[name="social"][value="${state.prefs.social}"]`);
+    if (socialRadio) socialRadio.checked = true;
+
+    const timeRadio = document.querySelector(`input[name="time"][value="${state.prefs.time}"]`);
+    if (timeRadio) timeRadio.checked = true;
+
+    document.querySelectorAll(`input[name="media"]`).forEach(cb => {
+      cb.checked = state.prefs.media.includes(cb.value);
+    });
+  }
+
+  function readPrefsForm() {
+    const goal = document.querySelector(`input[name="goal"]:checked`)?.value || "overcome_weak";
+    const styles = Array.from(document.querySelectorAll(`input[name="style"]:checked`)).map(el => el.value);
+    const social = document.querySelector(`input[name="social"]:checked`)?.value || "both";
+    const time = document.querySelector(`input[name="time"]:checked`)?.value || "15";
+    const media = Array.from(document.querySelectorAll(`input[name="media"]:checked`)).map(el => el.value);
+
+    state.prefs = { goal, styles, social, time, media };
+    saveState();
+  }
+
+  // ==========================================
+  // 8. Step 4 (Recommendation Engine & Final Plan)
+  // ==========================================
+  function recommendMethods(stats, prefs) {
+    const { highs, lows } = getRelativeStrengthsAndFocus(stats);
+    const lowIds = lows.map(l => l.id);
+    const highIds = highs.map(h => h.id);
+    const practicalIds = ["strategic", "pragmatic", "multimodal", "cultural"];
+    const userTime = Number(prefs.time) || 15;
+
+    // Determine target domain IDs based on selected goal
+    let targetDomainIds = [];
+    if (prefs.goal === "overcome_weak") {
+      targetDomainIds = lowIds;
+    } else if (prefs.goal === "extend_strong") {
+      targetDomainIds = highIds;
+    } else if (prefs.goal === "practical") {
+      targetDomainIds = [...new Set([...lowIds, ...practicalIds])];
+    } else {
+      // balance or new_method
+      targetDomainIds = [...new Set([...lowIds, ...highIds, "strategic", "affective"])];
+    }
+
+    // Score each learning method balancing pedagogical need & user preferences
+    const scored = LEARNING_METHODS.map(method => {
+      let score = 0;
+      const reasons = [];
+
+      // 1. Pedagogical fit (Goal & Diagnostic Profile)
+      const matchesLow = method.domains.some(d => lowIds.includes(d));
+      const matchesHigh = method.domains.some(d => highIds.includes(d));
+      const matchesTarget = method.domains.some(d => targetDomainIds.includes(d));
+
+      if (prefs.goal === "overcome_weak" && matchesLow) {
+        score += 5;
+        const matchedNames = DOMAINS.filter(d => lowIds.includes(d.id) && method.domains.includes(d.id)).map(d => d.shortName);
+        reasons.push(`伸ばしたい領域（${matchedNames.join("・")}）の強化に直結するため`);
+      } else if (prefs.goal === "extend_strong" && matchesHigh) {
+        score += 5;
+        const matchedNames = DOMAINS.filter(d => highIds.includes(d.id) && method.domains.includes(d.id)).map(d => d.shortName);
+        reasons.push(`強みである「${matchedNames.join("・")}」をさらに活かすため`);
+      } else if (matchesTarget) {
+        score += 4;
+        const matchedNames = DOMAINS.filter(d => targetDomainIds.includes(d.id) && method.domains.includes(d.id)).map(d => d.shortName);
+        reasons.push(`「${matchedNames[0]}」を実践的に伸ばすねらいに合致するため`);
+      }
+
+      // 2. Social constraint (never force pair work if strictly solo)
+      if (prefs.social === "solo" && !method.social.includes("solo")) {
+        score -= 8;
+      } else if (prefs.social === "pair" && method.social.includes("pair")) {
+        score += 3;
+        reasons.push("誰かと一緒に取り組むスタイルに合っているため");
+      } else if (prefs.social === "solo" && method.social.includes("solo")) {
+        score += 1;
+      }
+
+      // 3. Style preference match
+      const matchedStyles = method.styles.filter(s => prefs.styles.includes(s));
+      if (matchedStyles.length > 0) {
+        score += matchedStyles.length * 2.5;
+        const styleLabels = {
+          readaloud: "声に出す練習",
+          shadowing: "シャドーイング",
+          listening: "音声・動画の視聴",
+          reading: "英文を読む活動",
+          game: "ゲーム感覚の活動",
+          analysis: "事例や構造の分析"
+        };
+        reasons.push(`好みの「${styleLabels[matchedStyles[0]]}」の要素を取り入れられるため`);
+      } else if (prefs.goal === "new_method") {
+        score += 2;
+        reasons.push("普段あまり選ばない新しいアプローチとして視野を広げるため");
+      }
+
+      // 4. Time fit
+      if (method.minTime <= userTime) {
+        score += 2;
+      } else {
+        score -= 2;
+      }
+
+      // 5. Media fit
+      if (prefs.media.some(m => method.media.includes(m))) {
+        score += 1;
+      }
+
+      if (reasons.length === 0) {
+        const dName = DOMAINS.find(d => d.id === method.domains[0])?.shortName || "コミュニケーション全体";
+        reasons.push(`${dName}を無理なく日常の学習に組み込むきっかけになるため`);
+      }
+
+      return {
+        ...method,
+        score,
+        whyText: reasons.slice(0, 2).join("、また") + "。"
+      };
+    });
+
+    // Sort by score and pick top 4 diverse methods
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 4);
+  }
+
+  function renderFinalPlan() {
+    const stats = calculateDomainStats();
+    const { highs, lows } = getRelativeStrengthsAndFocus(stats);
+    const recommended = recommendMethods(stats, state.prefs);
+
+    // Populate student info & reflection notes
+    const nameInput = document.getElementById("studentName");
+    const dateInput = document.getElementById("courseDate");
+    const refS = document.getElementById("refStrengths");
+    const refC = document.getElementById("refChallenges");
+    const refN = document.getElementById("refNextStep");
+
+    nameInput.value = state.planNotes.studentName || "";
+    dateInput.value = state.planNotes.courseDate || getTodayString();
+    refS.value = state.planNotes.strengths || "";
+    refC.value = state.planNotes.challenges || "";
+    refN.value = state.planNotes.nextStep || "";
+
+    // Strengths & Focus lists
+    document.getElementById("planStrengthList").innerHTML = highs
+      .map(h => `<li><strong>${h.shortName}</strong>（平均 ${h.average.toFixed(2)}）</li>`).join("");
+    document.getElementById("planFocusList").innerHTML = lows
+      .map(l => `<li><strong>${l.shortName}</strong>（平均 ${l.average.toFixed(2)}）</li>`).join("");
+
+    // Recommended Methods Cards
+    const recContainer = document.getElementById("recommendedMethodsContainer");
+    recContainer.innerHTML = recommended.map((m, idx) => `
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-title">提案 ${idx + 1}：${m.name}</div>
+          <div class="method-time">目安：${m.defaultTime}</div>
+        </div>
+        <div class="method-meta"><strong>なぜ提案するのか：</strong>${m.whyText}</div>
+        <div class="method-meta"><strong>具体的な実践方法：</strong>${m.howTo}</div>
+        <div class="method-meta"><strong>期待できる学習上のねらい：</strong>${m.aim}</div>
+        <div class="sla-tag">📚 研究知見メモ：${m.sla}</div>
+      </div>
+    `).join("");
+
+    // Weekly Plan Table
+    const m1 = recommended[0]?.name || "チャンク学習";
+    const m2 = recommended[1]?.name || "言い換え練習";
+    const m3 = recommended[2]?.name || "学習記録・リフレクション";
+    const timeLabel = state.prefs.time === "5" ? "約5〜10分" : state.prefs.time === "15" ? "約15分" : "約20〜30分";
+
+    const weeklyRows = [
+      { day: "月・水・金（インプット＆基礎）", plan: `【${timeLabel}】「${m1}」を中心に、使えそうな表現や音声に短時間触れる。` },
+      { day: "火・木（実践＆工夫）", plan: `【${timeLabel}】授業やスキマ時間で「${m2}」を1つだけでも試してみる。` },
+      { day: "土または日（振り返り・調整）", plan: `【5〜10分】「${m3}」を行い、今週うまくいった工夫をメモして来週のやり方を微調整する。` }
+    ];
+
+    document.getElementById("weeklyPlanTable").innerHTML = weeklyRows.map(r => `
+      <tr>
+        <th>${r.day}</th>
+        <td>${r.plan}</td>
+      </tr>
+    `).join("");
+  }
+
+  // ==========================================
+  // 9. Event Listeners
+  // ==========================================
+  document.getElementById("btnStart").addEventListener("click", () => {
+    state.currentQ = 0;
+    goToStep(1);
+  });
+
+  document.getElementById("btnResume").addEventListener("click", () => {
+    const answeredCount = Object.keys(state.answers).length;
+    if (answeredCount >= QUESTIONS.length) {
+      goToStep(2);
+    } else {
+      // Find first unanswered question
+      const firstUnanswered = QUESTIONS.findIndex(q => state.answers[q.id] === undefined);
+      state.currentQ = firstUnanswered >= 0 ? firstUnanswered : 0;
+      goToStep(1);
+    }
+  });
+
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    if (confirm("保存されている回答データと学習プランをリセットしますか？")) {
+      clearState();
+      goToStep(0);
+    }
+  });
+
+  document.getElementById("btnPrevQ").addEventListener("click", () => {
+    if (state.currentQ > 0) {
+      state.currentQ--;
+      saveState();
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("btnNextQ").addEventListener("click", () => {
+    if (state.currentQ < QUESTIONS.length - 1) {
+      state.currentQ++;
+      saveState();
+      renderQuestion();
+    } else {
+      goToStep(2);
+    }
+  });
+
+  document.getElementById("btnBackToQ").addEventListener("click", () => {
+    state.currentQ = QUESTIONS.length - 1;
+    goToStep(1);
+  });
+
+  document.getElementById("btnToStep3").addEventListener("click", () => {
+    goToStep(3);
+  });
+
+  document.getElementById("btnBackToStep2").addEventListener("click", () => {
+    goToStep(2);
+  });
+
+  document.getElementById("btnGeneratePlan").addEventListener("click", () => {
+    readPrefsForm();
+    goToStep(4);
+  });
+
+  document.getElementById("btnBackToStep3").addEventListener("click", () => {
+    goToStep(3);
+  });
+
+  document.getElementById("btnReviewStep2").addEventListener("click", () => {
+    goToStep(2);
+  });
+
+  document.getElementById("btnPrintPlan").addEventListener("click", () => {
+    window.print();
+  });
+
+  // Auto-save text inputs in Step 4
+  ["studentName", "courseDate", "refStrengths", "refChallenges", "refNextStep"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      state.planNotes = {
+        studentName: document.getElementById("studentName").value,
+        courseDate: document.getElementById("courseDate").value,
+        strengths: document.getElementById("refStrengths").value,
+        challenges: document.getElementById("refChallenges").value,
+        nextStep: document.getElementById("refNextStep").value
+      };
+      saveState();
+    });
+  });
+
+  // Initialize on load
+  loadState();
+  if (!state.planNotes.courseDate) {
+    state.planNotes.courseDate = getTodayString();
+  }
+  goToStep(state.step || 0);
+})();
+</script>
+</body>
+</html>
